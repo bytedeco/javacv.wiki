@@ -1,0 +1,256 @@
+#summary Hints for Converting OpenCV C/C++ code to JavaCV.
+#labels Featured,Phase-Implementation
+
+= Hints for Converting OpenCV C/C++ code to JavaCV =
+
+JavaCV is designed so that most OpenCV functions can be used in JavaCV in the exact same way as they would in C/C++ code. However there are many functions that need to be treated differently, such as when a pointer to a struct needs to be passed to OpenCV. So here is a basic guide to help anyone port their OpenCV code to JavaCV.
+
+
+== How to use certain OpenCV functions in JavaCV ==
+
+Here are examples for using the following functions in JavaCV:
+
+<table border="1" cellspacing="0" cellpadding="0">
+<tbody valign="top">
+<tr>
+<td><h3> OpenCV Code: </h3></td>
+<td><h3> JavaCV Equivalent: </h3></td></tr>
+
+<tr><td>
+{{{
+i = cvRound(f);
+}}}
+</td><td>
+{{{
+i = Math.round(f);
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+cvNamedWindow("Out");
+}}}
+</td><td>
+{{{
+CanvasFrame canvas = new CanvasFrame(false, "Out");
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+cvShowImage("Out", img);
+}}}
+</td><td>
+{{{
+canvas.showImage(img);
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+cvDestroyWindow("Out");
+}}}
+</td><td>
+{{{
+canvas.dispose();
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+IplImage *img = cvQueryFrame(cap);
+if (!img) return;
+}}}
+</td><td>
+{{{
+IplImage img = grabber.grab();
+if (img == null) return;
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+CvCapture *cap = cvCreateFileCapture("lena.avi");
+}}}
+</td><td>
+{{{
+OpenCVFrameGrabber grabber = new OpenCVFrameGrabber("lena.avi");
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+CvCapture *cap = cvCreateCameraCapture(0);
+}}}
+</td><td>
+{{{
+OpenCVFrameGrabber grabber = new OpenCVFrameGrabber(0);
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+cvReleaseImage( &img );
+}}}
+</td><td>
+{{{
+cvReleaseImage( img.pointerByReference() );
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+int key = cvWaitKey(10);
+if (key) return;
+}}}
+</td><td>
+{{{
+KeyEvent key = canvas.waitKey(60);
+if (key != null) return;
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+CvVideoWriter *videoWriter = cvCreateVideoWriter("out.avi",
+  CV_FOURCC('M','J','P','G'), 15, cvSize(320,240), 1);
+}}}
+</td><td>
+{{{
+CvVideoWriter videoWriter = cvCreateVideoWriter("out.avi",
+  CV_FOURCC('M','J','P','G'), 15, cvSize(320,240), 1);
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+// Look for corners in 'img' that seem good for tracking,
+// storing them into 'current_points' and 'count'.
+CvPoint2D32f* current_points = (CvPoint2D32f*)cvAlloc(
+  MAX_POINTS*sizeof(current_points[0]));
+count = MAX_POINTS;
+cvGoodFeaturesToTrack( img, eig, temp, current_points,
+  &count, CORNER_QUALITY, CORNER_MIN_DISTANCE, NULL,
+  CORNER_BLOCK_SIZE, 0, 99999.0 );
+detected_count = count;
+}}}
+</td><td>
+{{{
+CvPoint2D32f current_points[] = new CvPoint2D32f[MAX_POINTS];
+for (i=0; i<MAX_POINTS; i++)
+	current_points[i] = new CvPoint2D32f();
+count.setValue(MAX_POINTS);
+cvGoodFeaturesToTrack(img, eig, temp, current_points,
+  count, CORNER_QUALITY, CORNER_MIN_DISTANCE, null,
+  CORNER_BLOCK_SIZE, 0, 99999.0);
+detected_count = count.getValue();
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+// Use Optical Flow to compare 'prev_img' and 'prev_points'
+// with 'img', generating 'current_points' and 'status' arrays.
+char* status = (char*)cvAlloc(MAX_POINTS);
+CvPoint2D32f* current_points = (CvPoint2D32f*)cvAlloc(
+  MAX_POINTS*sizeof(current_points[0]));
+CvPoint2D32f* prev_points = (CvPoint2D32f*)cvAlloc(
+  MAX_POINTS*sizeof(prev_points[0]));
+cvCalcOpticalFlowPyrLK( prev_img, img, prev_pyramid, pyramid,
+  prev_points, current_points, count,
+  cvSize(OPFLOW_WIN_SIZE,OPFLOW_WIN_SIZE),
+  OPFLOW_PYR_LEVEL, status, null, cvTermCriteria(CV_TERMCRIT_ITER|
+  CV_TERMCRIT_EPS,OPFLOW_MAX_ITERATIONS,OPFLOW_EPSILON),
+  flags );
+}}}
+</td><td>
+{{{
+byte status[] = new byte[MAX_POINTS];
+CvPoint2D32f current_points[] = new CvPoint2D32f[MAX_POINTS];
+for (i=0; i<MAX_POINTS; i++)
+	current_points[i] = new CvPoint2D32f();
+CvPoint2D32f prev_points[] = new CvPoint2D32f[MAX_POINTS];
+for (i=0; i<MAX_POINTS; i++)
+	prev_points[i] = new CvPoint2D32f();
+cvCalcOpticalFlowPyrLK( prev_grey, grey, prev_pyramid, pyramid,
+  prev_points, current_points, count.getValue(),
+  cvSize(OPFLOW_WIN_SIZE,OPFLOW_WIN_SIZE).byValue(),
+  OPFLOW_PYR_LEVEL, status, null, cvTermCriteria(CV_TERMCRIT_ITER|
+  CV_TERMCRIT_EPS,OPFLOW_MAX_ITERATIONS,OPFLOW_EPSILON).byValue(),
+  flags );
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+...
+}}}
+</td><td>
+{{{
+...
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+...
+}}}
+</td><td>
+{{{
+...
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+...
+}}}
+</td><td>
+{{{
+...
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+...
+}}}
+</td><td>
+{{{
+...
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+...
+}}}
+</td><td>
+{{{
+...
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+...
+}}}
+</td><td>
+{{{
+...
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+...
+}}}
+</td><td>
+{{{
+...
+}}}
+</td></tr>
+
+
+</tbody>
+</table>
