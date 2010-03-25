@@ -58,18 +58,6 @@ canvas.dispose();
 
 <tr><td>
 {{{
-IplImage *img = cvQueryFrame(cap);
-if (!img) return;
-}}}
-</td><td>
-{{{
-IplImage img = grabber.grab();
-if (img == null) return;
-}}}
-</td></tr>
-
-<tr><td>
-{{{
 CvCapture *cap = cvCreateFileCapture("lena.avi");
 }}}
 </td><td>
@@ -85,6 +73,18 @@ CvCapture *cap = cvCreateCameraCapture(0);
 </td><td>
 {{{
 OpenCVFrameGrabber grabber = new OpenCVFrameGrabber(0);
+}}}
+</td></tr>
+
+<tr><td>
+{{{
+IplImage *img = cvQueryFrame(cap);
+if (!img) return;
+}}}
+</td><td>
+{{{
+IplImage img = grabber.grab();
+if (img == null) return;
 }}}
 </td></tr>
 
@@ -129,6 +129,7 @@ CvVideoWriter videoWriter = cvCreateVideoWriter("out.avi",
 CvPoint2D32f* current_points = (CvPoint2D32f*)cvAlloc(
   MAX_POINTS*sizeof(current_points[0]));
 count = MAX_POINTS;
+
 cvGoodFeaturesToTrack( img, eig, temp, current_points,
   &count, CORNER_QUALITY, CORNER_MIN_DISTANCE, NULL,
   CORNER_BLOCK_SIZE, 0, 99999.0 );
@@ -136,10 +137,11 @@ detected_count = count;
 }}}
 </td><td>
 {{{
-CvPoint2D32f current_points[] = new CvPoint2D32f[MAX_POINTS];
-for (i=0; i<MAX_POINTS; i++)
-	current_points[i] = new CvPoint2D32f();
+// Look for corners in 'img' that seem good for tracking,
+// storing them into 'current_points' and 'count'.
+CvPoint2D32f current_points[] = CvPoint2D32f.createArray(MAX_POINTS);
 count.setValue(MAX_POINTS);
+
 cvGoodFeaturesToTrack(img, eig, temp, current_points,
   count, CORNER_QUALITY, CORNER_MIN_DISTANCE, null,
   CORNER_BLOCK_SIZE, 0, 99999.0);
@@ -156,28 +158,26 @@ CvPoint2D32f* current_points = (CvPoint2D32f*)cvAlloc(
   MAX_POINTS*sizeof(current_points[0]));
 CvPoint2D32f* prev_points = (CvPoint2D32f*)cvAlloc(
   MAX_POINTS*sizeof(prev_points[0]));
+
 cvCalcOpticalFlowPyrLK( prev_img, img, prev_pyramid, pyramid,
   prev_points, current_points, count,
   cvSize(OPFLOW_WIN_SIZE,OPFLOW_WIN_SIZE),
   OPFLOW_PYR_LEVEL, status, null, cvTermCriteria(CV_TERMCRIT_ITER|
-  CV_TERMCRIT_EPS,OPFLOW_MAX_ITERATIONS,OPFLOW_EPSILON),
-  flags );
+  CV_TERMCRIT_EPS,OPFLOW_MAX_ITERATIONS,OPFLOW_EPSILON), flags );
 }}}
 </td><td>
 {{{
+// Use Optical Flow to compare 'prev_img' and 'prev_points'
+// with 'img', generating 'current_points' and 'status' arrays.
 byte status[] = new byte[MAX_POINTS];
-CvPoint2D32f current_points[] = new CvPoint2D32f[MAX_POINTS];
-for (i=0; i<MAX_POINTS; i++)
-	current_points[i] = new CvPoint2D32f();
-CvPoint2D32f prev_points[] = new CvPoint2D32f[MAX_POINTS];
-for (i=0; i<MAX_POINTS; i++)
-	prev_points[i] = new CvPoint2D32f();
+CvPoint2D32f current_points[] = CvPoint2D32f.createArray(MAX_POINTS);
+CvPoint2D32f prev_points[] = CvPoint2D32f.createArray(MAX_POINTS);
+
 cvCalcOpticalFlowPyrLK( prev_grey, grey, prev_pyramid, pyramid,
   prev_points, current_points, count.getValue(),
-  cvSize(OPFLOW_WIN_SIZE,OPFLOW_WIN_SIZE).byValue(),
+  cvSize(OPFLOW_WIN_SIZE,OPFLOW_WIN_SIZE),
   OPFLOW_PYR_LEVEL, status, null, cvTermCriteria(CV_TERMCRIT_ITER|
-  CV_TERMCRIT_EPS,OPFLOW_MAX_ITERATIONS,OPFLOW_EPSILON).byValue(),
-  flags );
+  CV_TERMCRIT_EPS,OPFLOW_MAX_ITERATIONS,OPFLOW_EPSILON), flags );
 }}}
 </td></tr>
 
