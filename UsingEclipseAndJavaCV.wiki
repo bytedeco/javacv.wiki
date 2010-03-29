@@ -1,3 +1,4 @@
+#labels Eclipse,JavaCV,javacv.jar,jna.jar
 = A basic tutorial to get ready to create your own Java project with Eclipse using JavaCV =
 
 First, be sure you installed OpenCV correctly and its installation directory has been added to the PATH variable of the system.
