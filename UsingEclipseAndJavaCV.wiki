@@ -14,8 +14,11 @@ Then run Eclipse, and as usually go to
 Create a new class, add:
 
 import static name.audet.samuel.javacv.jna.cxcore.*;
+
 import static name.audet.samuel.javacv.jna.cv.*;
+
 import static name.audet.samuel.javacv.jna.highgui.*;
+
 import static name.audet.samuel.javacv.jna.cvaux.*;
 
 You're now ready to use JavaCV with Eclipse.
