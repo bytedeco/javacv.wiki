@@ -55,6 +55,8 @@ Test B: Display mode
 || CPU Usage || 95% || 40% ||
 
 
+----
+
 = Conclusion =
 
 Obviously any raw calculations & processing that is done in Java is muuuch slower than in C/C++, but the great thing is that using a JavaCV function in Java is almost as fast as using the same OpenCV function in C/C++!
