@@ -1,0 +1,62 @@
+#summary Speed comparisons between JavaCV Java code and OpenCV C/C++ code.
+#labels timing,speed,comparison
+
+= Introduction =
+
+Here are the differences in time it takes to perform video stabilization (also known as digital image stabilization). The exact same operations were performed in OpenCV C/C++ code as in JavaCV Java.
+
+
+= Details =
+
+This was tested on a 22 second MPEG video (530 frames) on my Pentium-M 1.7GHz single-core computer running WinXP. I ran two types of tests:
+
+Test A: a clean mode, where the input video is stabilized using a few OpenCV functions and displayed on the screen. This mainly shows the speed of OpenCV compared to JavaCV.
+
+Test B: a detailed display mode, where various detailed statistics are calculated and drawn on the screen, which are performed in the C/C++ or Java code rather than just OpenCV. This mainly shows the speed of C/C++ compared to Java.
+
+The C/C++ code was compiled using MS VS2005 (with full optimizations), and the Java code was run directly in Netbeans IDE 6.8.
+
+
+= Results =
+
+Test A: Clean mode
+
+|| *Operation:* || *Java:* || *C/C++:* ||
+|| Corner Detection time || 14.08ms || 9.78ms ||
+|| Corner Total time || 14.90ms || 10.20ms ||
+|| Optical Flow time || 10.83ms || 8.03ms ||
+|| GMV Calculation time || 12.68ms || 0.012ms ||
+|| GMV Total time || 12.68ms || 0.16ms ||
+|| Motion Compensation time || 4.85ms || 0.89ms ||
+|| Frame Capture time || 0.019ms || 1.63ms ||
+|| Image Preprocessing time || 0.01ms || 0.32ms ||
+|| Output Display time || 0.93ms || 0.21ms ||
+|| Video Stabilization time || 28.84ms || 10.80ms ||
+|| *Total (frame time)* || *29.79ms* || *12.96ms* ||
+|| *Total (frames per second)* || *34 FPS* || *77 FPS* ||
+|| CPU Usage || 80% || 30% ||
+
+
+Test B: Display mode
+
+|| *Operation:* || *Java:* || *C/C++:* ||
+|| Corner Detection time || 14.14ms || 9.84ms ||
+|| Corner Total time || 45.96ms || 10.42ms ||
+|| Optical Flow time || 12.48ms || 8.03ms ||
+|| GMV Calculation time || 12.75ms || 0.013ms ||
+|| GMV Total time || 99.92ms || 0.19ms ||
+|| Motion Compensation time || 4.64ms || 0.91ms ||
+|| Frame Capture time || 0.019ms || 1.60ms ||
+|| Image Preprocessing time || 0.01ms || 0.32ms ||
+|| Output Display time || 1.36ms || 0.20ms ||
+|| Video Stabilization time || 113.0ms || 10.91ms ||
+|| *Total (frame time)* || *114.4ms* || *13.03ms* ||
+|| *Total (frames per second)* || *8.7 FPS* || *77 FPS* ||
+|| CPU Usage || 95% || 40% ||
+
+
+= Conclusion =
+
+Obviously any raw calculations & processing that is done in Java is muuuch slower than in C/C++, but the great thing is that using a JavaCV function in Java is almost as fast as using the same OpenCV function in C/C++!
+
+Thats why the "GMV calculation" above took roughly 980 times longer in Java than C/C++, since that doesn't use JavaCV, whereas the "Optical Flow calculation" took only slightly longer in Java than C/C++, since it was just 1 JavaCV/OpenCV function call.
