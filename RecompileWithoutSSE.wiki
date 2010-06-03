@@ -1,0 +1,39 @@
+#summary How to recompile OpenCV without SSE and MMX instructions.
+#labels Phase-Deploy,SSE,Crashing
+
+= Introduction =
+
+Many users have noticed that JavaCV crashes when they try running any JavaCV functions. This is often caused because OpenCV is normally compiled to take advantage of special instructions in Intel CPU's (SSE and MMX) to run faster, but this can cause problems with JavaCV. So here are some instructions on how to recompile the OpenCV libary files (DLLs in Windows) so they don't use SSE or MMX SIMD instructions:
+
+= Details =
+
+  # Look for the file "cxtypes.h" in OpenCV (usually in "C:\Program Files\OpenCV1.0\cxcore\include\" or "C:\Program Files\OpenCV2.0\include\opencv\").
+  # Find the following code segment in "cxtypes.h" of OpenCV:
+{{{
+  #if ((defined WIN32 || defined _WIN32 || defined WIN64 || defined _WIN64) && \
+      (_MSC_VER >= 1400 || defined CV_ICC)) \
+      || (defined __SSE2__ && defined __GNUC__ && __GNUC__ >= 4)
+    #include <emmintrin.h>
+    #define CV_SSE2 1
+  #else
+    #define CV_SSE2 0
+  #endif
+}}}
+  # Change that code to:
+{{{
+  #if ((defined WIN32 || defined _WIN32 || defined WIN64 || defined _WIN64) && \
+      (_MSC_VER >= 1400 || defined CV_ICC)) \
+      || (defined __SSE2__ && defined __GNUC__ && __GNUC__ >= 4)
+    //#include <emmintrin.h>
+    #define CV_SSE2 0        // Disable SSE2 instructions
+  #else
+    #define CV_SSE2 0
+  #endif
+
+  #undef __SSE__             // Disable SSE1 instructions
+  #undef __MMX__             // Disable MMX instructions
+
+}}}
+
+
+There might be a simpler way to do it using CMake, but I'm not sure. Taken from "http://robosavvy.com/forum/viewtopic.php?t=3709".
