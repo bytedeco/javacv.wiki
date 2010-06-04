@@ -42,3 +42,7 @@ If the simple method using CMake didnt work, such as if you are using OpenCV 1.0
 
 }}}
   # Recompile OpenCV!
+
+= Other options: =
+Some other ways to use JavaCV with SSE still working are mentioned at this link, including some more details of the problem:
+[http://opencv-users.1802565.n2.nabble.com/OpenCV2-with-Borland-CDECL-STDCALL-how-to-compile-OpenCV2-0-with-BCC32-td4053753.html OpenCV2 with Borland: CDECL/STDCALL (How to compile OpenCV2.0 with BCC32)]
