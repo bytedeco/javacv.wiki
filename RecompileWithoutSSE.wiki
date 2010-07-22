@@ -5,7 +5,7 @@
 
 Many users have noticed that JavaCV crashes when they try running any JavaCV functions. This is often caused because OpenCV is normally compiled to take advantage of special instructions in Intel CPU's (SSE and MMX) to run faster, but this can cause problems with JavaCV. So here are some instructions on how to recompile the OpenCV libary files (DLLs in Windows) so they don't use SSE or MMX SIMD instructions:
 
-= Simple method using CMake: =
+= Simple method using CCMake: =
 
   # Run "ccmake", and just switch "ENABLE_SSE" from YES to NO, and the others that refer to SSE, SSE2 or MMX.
   # Then just recompile OpenCV!
