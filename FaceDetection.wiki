@@ -1,0 +1,19 @@
+#summary Common problems with face detection
+
+= Introduction =
+
+  A lot of people have been receiving an error while executing the following line:
+  {{{
+    cascade = (CvHaarClassifierCascade*)cvLoad(file_name,NULL, NULL, NULL);
+  }}}
+  The error looks like this: Unspecified error (The node does not represent a user object (unknown type?)) in function cvRead, C:\Program Files\OpenCV\cxcore\src\cxpersistence.cpp (5040)
+
+  `[...`]
+
+  Another simple workaround is to call any function from cv.lib before the call to cvLoad. For example: create a dummy empty image, apply cvErode to it and release the image. 
+
+- http://opencv.willowgarage.com/wiki/FaceDetection
+
+= Details =
+
+This also applies exactly when using OpenCV through JavaCV...
