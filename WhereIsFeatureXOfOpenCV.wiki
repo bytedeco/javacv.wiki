@@ -1,4 +1,5 @@
 #summary Why does JavaCV not support feature X of OpenCV?
+#labels Featured
 
 = Introduction =
 
