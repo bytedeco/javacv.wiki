@@ -1,16 +1,16 @@
 #summary Getting JNA to run on Android
 
 =JNA on Android=
-This patched version of JNA is my attempt at porting JNA to the Android platform. Although not very polished, it should work well enough. I am releasing the patch so that others may check it out, and hopefully help out.
+This patched version of JNA is my attempt at porting JNA to the Android platform. It is by no means complete. I am releasing the patch so that others may check it out, and hopefully help out.
 
-This should I hope let JavaCV (and other things) run on the Android platform, but that remains to be tested...
+It works with JavaCV, and should let other things run on the Android platform as well...
 
 ==How to get up and running==
 This procedure has only been tested on my installation of Fedora 14. It should work in other distributions, but it will probably fail under other operating systems.
 
-1. Apply [http://code.google.com/p/javacv/downloads/detail?name=jna-android-20101127.patch the patch] to the [https://jna.dev.java.net/source/browse/jna/ source tree of JNA]. Note that it applies cleanly to revision 1174 of the SVN repository inside the `jnalib` directory:
+1. Apply [http://code.google.com/p/javacv/downloads/detail?name=jna-android-20101202.patch the patch] to the [https://jna.dev.java.net/source/browse/jna/ source tree of JNA]. Note that it applies cleanly to revision 1174 of the SVN repository inside the `jnalib` directory:
 {{{
-    patch -p1 < jna-android-20101127.patch
+    patch -p1 < jna-android-20101202.patch
 }}}
 2. Install the latest [http://developer.android.com/sdk/ Android SDK and NDK], as well as the basic packages.
 
@@ -23,7 +23,7 @@ If all goes well, you will find a `jna.jar` and `libjnidispatch.so` inside `buil
 
 4. Copy the `jna.jar` file to the `libs` directory of an Android project, and the `libjnidispatch.so` to the `libs/armeabi/` subdirectory. (You may start by hijacking the `hellojni` sample project.)
 
-5. Build your Android project as usual, `ant debug` and whatnot
+5. Build your Android project as usual, `ant debug` and what not
 
 ==Testing==
 You may run the unit tests by copying `jna-test.jar`, `junit.jar`, `libtestlib.so`, and `libtestlib2.so` to `libs` and `libs/armeabi` respectively, and by placing inside an `Activity.onCreate()` method, of the `hellojni` project for example, something like:
@@ -31,8 +31,6 @@ You may run the unit tests by copying `jna-test.jar`, `junit.jar`, `libtestlib.s
 import com.sun.jna.*;
 import junit.textui.*;
 
-        NativeLibrary.addSearchPath("testlib", "/data/data/com.example.hellojni/lib/");
-        NativeLibrary.addSearchPath("testlib2", "/data/data/com.example.hellojni/lib/");
         TestRunner.run(ArgumentsMarshalTest.class);
         TestRunner.run(ByReferenceArgumentsTest.class);
         TestRunner.run(CallbacksTest.class);
@@ -69,12 +67,12 @@ And making sure to run the emulator with redirected stdio, e.g.:
 }}}
 
 ==Issues==
-There remains some issues related to limitations of the Android platform, but I think JNA in its current state should be usable nonetheless. The gist of them:
- * Dalvik does not return class fields in a sensible order, need to use `setFieldOrder()`
+There remains some issues related to limitations, differences, or bugs of the Android platform, but I think JNA in its current state should be usable nonetheless. The gist of them:
+ * Since Dalvik orders class fields for its own optimization purposes, need to call `Structure.setFieldOrder()`
  * There is absolutely no `java.awt` package
- * `NativeLibrary.getProcess()` does not work because `dlopen(NULL)` segfaults: http://code.google.com/p/android/issues/detail?id=5049
- * `File.createTempFile()` does not work (throws "Permision denied")
+ * `NativeLibrary.getProcess()` depends on `dlopen(NULL)`, which may segfault: http://code.google.com/p/android/issues/detail?id=5049
+ * `File.createTempFile()` does not work (throws "Permission denied"), possible solutions: Context.getCacheDir(), WRITE_EXTERNAL_STORAGE permission
  * Android does not support the `wchar` type, so do not expect `WString` to work
- * Garbage collection is not guaranteed to happen at all even after calling `System.gc()`
+ * Garbage collection may not happen at all even after calling `System.gc()`
  * Dalvik has no mechanism to load .class or .jar files, they need to be "dexed" first
- * Weak global references are not yet supported, so libraries may not automatically unload
+ * Weak global references do not seem to work properly yet, so libraries may not automatically unload
