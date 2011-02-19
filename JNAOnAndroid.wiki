@@ -1,4 +1,5 @@
 #summary Getting JNA to run on Android
+#labels Deprecated
 
 =JNA on Android=
 This patched version of JNA is my attempt at porting JNA to the Android platform. It is by no means complete. I am releasing the patch so that others may check it out, and hopefully help out.
