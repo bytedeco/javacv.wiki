@@ -1,5 +1,5 @@
 #summary How to recompile OpenCV without SSE and MMX instructions.
-#labels Phase-Deploy,SSE,Crashing
+#labels Phase-Deploy,SSE,Crashing,Deprecated
 
 = Introduction =
 
