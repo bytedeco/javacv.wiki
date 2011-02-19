@@ -1,5 +1,5 @@
 #summary Speed comparisons between JavaCV Java code and OpenCV C/C++ code.
-#labels timing,speed,comparison
+#labels timing,speed,comparison,Deprecated
 
 = Introduction =
 
