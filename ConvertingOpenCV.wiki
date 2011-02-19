@@ -1,5 +1,5 @@
 #summary Hints for Converting OpenCV C/C++ code to JavaCV.
-#labels Featured,Phase-Implementation
+#labels Deprecated,Phase-Implementation
 
 = Hints for Converting OpenCV C/C++ code to JavaCV =
 
