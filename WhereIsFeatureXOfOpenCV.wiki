@@ -7,6 +7,4 @@ If your favorite feature X of OpenCV does not have a C interface, then you canno
 
 = Details =
 
-It is quite hard to use C++ in another language. It usually involves wrapping the C++ code inside an interface in C first. I am waiting for somebody in the OpenCV team to realize that, by wanting to use it in Python or something, and to include a C interface in OpenCV, which I will happily support and add to JavaCV.
-
-I think the C interface should be shared by users of other languages, not just Java. So, post an issue on their bug tracker [https://code.ros.org/trac/opencv/wiki], and notify me as soon as the new C interface is available, thank you.
+Currently, JavaCV provides no mapping for the C++ API of OpenCV. JavaCPP supports C++, but it would require some amount of work to define appropriate classes. If you develop something you would like included in JavaCV, please contact me so that I may add you as a contributor to the project, thank you.
