@@ -1,5 +1,4 @@
 #summary Common problems with face detection
-#labels Featured
 
 = Introduction =
 
