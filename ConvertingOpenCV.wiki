@@ -139,7 +139,9 @@ detected_count = count;
 {{{
 // Look for corners in 'img' that seem good for tracking,
 // storing them into 'current_points' and 'count'.
-CvPoint2D32f current_points[] = CvPoint2D32f.createArray(MAX_POINTS);
+// This internally allocates MAX_POINTS points contiguously.
+// They are accessed using .position(i)
+CvPoint2D32f current_points = new CvPoint2D32(MAX_POINTS);
 count.setValue(MAX_POINTS);
 
 cvGoodFeaturesToTrack(img, eig, temp, current_points,
@@ -170,8 +172,8 @@ cvCalcOpticalFlowPyrLK( prev_img, img, prev_pyramid, pyramid,
 // Use Optical Flow to compare 'prev_img' and 'prev_points'
 // with 'img', generating 'current_points' and 'status' arrays.
 byte status[] = new byte[MAX_POINTS];
-CvPoint2D32f current_points[] = CvPoint2D32f.createArray(MAX_POINTS);
-CvPoint2D32f prev_points[] = CvPoint2D32f.createArray(MAX_POINTS);
+CvPoint2D32f current_points = new CvPoint2D32f(MAX_POINTS);
+CvPoint2D32f prev_points = new CvPoint2D32f(MAX_POINTS);
 
 cvCalcOpticalFlowPyrLK( prev_grey, grey, prev_pyramid, pyramid,
   prev_points, current_points, count.getValue(),
