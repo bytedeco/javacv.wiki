@@ -185,11 +185,23 @@ cvCalcOpticalFlowPyrLK( prev_grey, grey, prev_pyramid, pyramid,
 
 <tr><td>
 {{{
-...
+// Allocate and fill array, given x[],y[],z[]
+CvPoint3D32f* current_points = (CvPoint3D32f*)cvAlloc(
+  nPoints*sizeof(current_points[0]));
+for (i=0; i < nPoints; i++)
+ current_points[i] = CvPoint3D32f(x[i],y[i],z[i])
 }}}
 </td><td>
 {{{
-...
+// Allocate and fill array
+// given Point3D[] array
+CvPoint3D32f targetPoints = new CvPoint3D32f(nPoints);
+for (int i = 0; i < nPoints; i++)
+{
+   targetPoints.position(i).set(points[i].x, points[i].y, points[i].z);
+}
+// Position is recorded, so if you want to change it to first for use:
+targetPoints.position(0);
 }}}
 </td></tr>
 
