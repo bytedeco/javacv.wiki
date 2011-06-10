@@ -1,10 +1,12 @@
-#summary Why does JavaCV not support feature X of OpenCV?
+#summary Does JavaCV support feature X of OpenCV?
 #labels Featured
 
 = Introduction =
 
-If your favorite feature X of OpenCV does not have a C interface, then you cannot access it with JavaCV.
+If your favorite feature X of OpenCV has both a C API and a C++ API, JavaCV only maps the C API.
 
 = Details =
 
-Currently, JavaCV provides no mapping for the C++ API of OpenCV. JavaCPP supports C++, but it would require some amount of work to define appropriate classes. If you develop something you would like included in JavaCV, please contact me so that I may add you as a contributor to the project, thank you.
+The syntax of the C++ language does not map very well to the Java language, so JavaCV maps in preference the C API of OpenCV. However, some features are only available through the C++ API, so JavaCV provides an interface for those.
+
+After investigating the documentation of OpenCV, if you cannot find the equivalent functionality of some C++ call in the C API, please report it as an issue, thank you. I may very well have overlooked some parts of the API.
