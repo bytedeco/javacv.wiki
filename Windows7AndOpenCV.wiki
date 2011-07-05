@@ -9,11 +9,9 @@ Some issues arise with OpenCV under Windows 7, while unrelated to JavaCV, freque
 
 ==I get weird errors like `UnsatisfiedLinkError`, `NoClassDefFoundError`, `Can't find dependent libraries`, or even `%1 is not a valid Win32 application`==
 
-You are probably trying to use a 64-bit version of Java with a 32-bit version of OpenCV: We cannot do this. And no, the binary distribution of OpenCV does not come with 64-bit binaries:
- It does not contain 64-bit binaries, binaries for other compilers, such as VS2008 or MinGW.
-- http://sourceforge.net/projects/opencvlibrary/files/opencv-win/2.2/
-
-You will need to either use a 32-bit version of Java, or compile a 64-bit version of OpenCV.
+Your system is probably missing the runtime components for Microsoft Visual C++ 2010, which are *not* distributed as part of the precompiled package of OpenCV 2.3.0:
+ * [http://www.microsoft.com/download/en/details.aspx?id=5555 Microsoft Visual C++ 2010 Redistributable Package (x86)]
+ * [http://www.microsoft.com/download/en/details.aspx?id=14632 Microsoft Visual C++ 2010 Redistributable Package (x64)]
 
 ==I cannot capture from my Webcam using `opencv_highgui` or `OpenCVFrameGrabber`==
 
