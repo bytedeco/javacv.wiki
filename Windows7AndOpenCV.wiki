@@ -9,11 +9,11 @@ Some issues arise with OpenCV under Windows 7, while unrelated to JavaCV, freque
 
 ==I get weird errors like `UnsatisfiedLinkError`, `NoClassDefFoundError`, `Can't find dependent libraries`, or even `%1 is not a valid Win32 application`==
 
-Your system is probably missing the runtime components for Microsoft Visual C++ 2010, which are *not* distributed as part of the precompiled package of OpenCV 2.3.0:
+Your system is probably missing the runtime components for Microsoft Visual C++ 2010, which are *not* distributed as part of the precompiled package of OpenCV 2.3.1:
  * [http://www.microsoft.com/download/en/details.aspx?id=5555 Microsoft Visual C++ 2010 Redistributable Package (x86)]
  * [http://www.microsoft.com/download/en/details.aspx?id=14632 Microsoft Visual C++ 2010 Redistributable Package (x64)]
 
-Also make sure OpenCV's DLLs are placed in the system PATH:
+Also please make sure OpenCV's DLLs as well as Intel TBB's `tbb.dll` file (the ones found under directories named `vc10` and corresponding to your Java's bitness) are placed in the system PATH:
 
  * [http://www.java.com/en/download/help/path.xml How do I set or change the PATH system variable?]
 
