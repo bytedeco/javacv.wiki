@@ -1,0 +1,16 @@
+#summary Link to other sites with resources related to JavaCV.
+
+= Introduction =
+
+More and more people have been adopting JavaCV and providing resources on their own sites. For those who wish to know more about the capabilities of JavaCV, I am providing here a list of those sites.
+
+Please let me know of any missing, new, or incorrect link! Thank you
+
+
+= Details =
+
+ * [http://critterbot.rl-community.org/software/zephyr/zephyr-gallery JavaCV in the Eclipse framework and Zephyr]
+ * [http://code.google.com/p/javacv-examples/ Examples of using JavaCV / OpenCV library on Java Virtual Machine]
+ * [http://www.cs.brown.edu/courses/csci1290/results/final/sbnguyen/ OpenCV with Android/Java]
+ * [http://fivedots.coe.psu.ac.th/~ad/jg/nui07/ Online Chapter and Code about Face Tracking (Killer Game Programming in Java)]
+ * [http://blog.ruisystem.net/download Reality-based User Interface System]
