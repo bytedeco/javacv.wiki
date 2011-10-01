@@ -1,4 +1,5 @@
 #summary Link to other sites with resources related to JavaCV.
+#labels Featured
 
 = Introduction =
 
