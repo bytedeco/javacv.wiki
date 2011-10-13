@@ -1,5 +1,4 @@
 #summary JavaCV versions of C++ examples from book "OpenCV2 Computer Vision Applications Programming Cookbook"
-#labels Featured
 
 <wiki:toc max_depth="1" />
 

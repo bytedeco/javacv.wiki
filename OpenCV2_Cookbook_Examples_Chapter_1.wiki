@@ -1,5 +1,4 @@
 #summary JavaCV versions of C++ examples from Chapter 1 of the book "OpenCV2 Computer Vision Applications Programming Cookbook" titled "Playing with Images"
-#labels Featured
 
 <wiki:toc max_depth="2" />
 
@@ -80,7 +79,7 @@ Now you are ready to test the examples. For instance, to run the first example f
 If everything goes fine the example will be compiled and run. It should open the image and display it on the screen. <br> [Ch1_My_Image_1.png]
 
 == Troubleshooting ==
-===UnsatisfiedLinkError===
+===`UnsatisfiedLinkError`===
 If you get an error message that looks like this
 {{{
 Exception in thread "main" java.lang.UnsatisfiedLinkError: no jniopencv_core in java.library.path
