@@ -97,14 +97,14 @@ public class MyFirstOpenCVApp {
 =How to use JavaCV Examples=
 This example module is intended as a companion to the Cookbook. The recommended way is to read the Cookbook and refer to JavaCV examples when in doubt how to translate the Cookbook’s C++ code to JavaCV. The Cookbook provides explanation how the algorithms work. The JavaCV examples provide only very brief comments.
 
-Simplest way to use the JavaCV examples is to browse the code [https://code.google.com/p/javacv-examples/source/browse/#svn%2Ftrunk%2FOpenCV2_Cookbook%2Fsrc%2Fopencv2_cookbook on-line] or use SVN to check them out to your computer [https://code.google.com/p/javacv-examples/source/checkout] 
+Simplest way to use the JavaCV examples is to browse the code [https://code.google.com/p/javacv/source/browse/#svn%2Ftrunk%2Fjavacv-examples%2FOpenCV2_Cookbook%2Fsrc%2Fopencv2_cookbook on-line] or use SVN to check them out to your computer [https://code.google.com/p/javacv/source/checkout] 
 
 With a little bit of setup you can execute the examples on you own computer.
 The benefit is that you can start modifying the examples and build your own algorithms.
 The setup is explained in this module comments for [OpenCV2_Cookbook_Examples_Chapter_1 Chapter 1].
 
 =Organization of the Example Code=
-The code is organized into packages that correspond to chapters in the Cookbook, for instance [https://code.google.com/p/javacv-examples/source/browse/#svn%2Ftrunk%2FOpenCV2_Cookbook%2Fsrc%2Fopencv2_cookbook%2Fchapter08 opencv2_cookbook.chpater8].
+The code is organized into packages that correspond to chapters in the Cookbook, for instance [https://code.google.com/p/javacv/source/browse/#svn%2Ftrunk%2Fjavacv-examples%2FOpenCV2_Cookbook%2Fsrc%2Fopencv2_cookbook%2Fchapter08 opencv2_cookbook.chapter8].
 Individual examples roughly correspond to sections within each chapter.
 
  * [OpenCV2_Cookbook_Examples_Chapter_1 Chapter 1] describes IDE setup to run the examples, gives a basic example of loading and displaying an image, and an example of a basic GUI example that does basic image processing.
