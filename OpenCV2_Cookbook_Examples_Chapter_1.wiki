@@ -95,24 +95,24 @@ If you get an error message that looks like this
 {{{
 Exception in thread "main" java.lang.NullPointerException
 	at com.googlecode.javacv.CanvasFrame.showImage(CanvasFrame.java:331)
-	at opencv2_cookbook.chapter01.Ex01MyFirstOpenCVApp$delayedInit$body.apply(Ex01MyFirstOpenCVApp.scala:31)
+	at opencv2_cookbook.chapter01.Ex1MyFirstOpenCVApp$delayedInit$body.apply(Ex1MyFirstOpenCVApp.scala:31)
 	...
 }}}
 Congratulations, your first JavaCV application actually started but had trouble loading an image.
-The `Ex01MyFirstOpenCVApp` is very simple and does not check if image was actually loaded.
+The `Ex1MyFirstOpenCVApp` is very simple and does not check if image was actually loaded.
 If it was not the `image` variable is set to `null`.
 It is then passed to CanvasFrame and is causing an exception.
 You may need to check if the image is in the right place in the relation to the startup directory.
 
 = Loading, Displaying, and Saving Images with JavaCV =
 
-A simple example of loading and displaying an image using JavaCV is in class `opencv2_cookbook.chapter01.Ex01MyFirstOpenCVApp`:
+A simple example of loading and displaying an image using JavaCV is in class `opencv2_cookbook.chapter01.Ex1MyFirstOpenCVApp`:
 {{{
 import com.googlecode.javacv.CanvasFrame
 import com.googlecode.javacv.cpp.opencv_highgui._
 import javax.swing.JFrame._
 
-object Ex01MyFirstOpenCVApp extends App {
+object Ex1MyFirstOpenCVApp extends App {
 
     // read an image
     val image = cvLoadImage("boldt.jpg")
@@ -185,7 +185,7 @@ The method returns an error code.
 
 ==Displaying Images==
 
-The easy way to display image using JavaCV is to use `CanvasFrame` as in the example `Ex01MyFirstOpenCVApp`, see above or [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter01/Ex01MyFirstOpenCVApp.scala here].
+The easy way to display image using JavaCV is to use `CanvasFrame` as in the example `Ex1MyFirstOpenCVApp`, see above or [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter01/Ex1MyFirstOpenCVApp.scala here].
 It shows the image in a new window.
 
 JavaCV also add to  `IplImage` a method `getBufferedImage` to convert OpenCV data to Java's `java.awt.image.BufferedImage` that can be displayed using standard Java approach.
@@ -199,6 +199,6 @@ However for the sake of completeness an equivalent of a Qt GUI application prese
 As the original, it is a simple frame with two buttons "Open Image" and "Process" on the left.
 Loaded image is displayed in the middle of the frame. The example is using Scala Swing framework, which may be interesting in its own right.
 
-[http://javacv.googlecode.com/svn/wiki/Ex01MyFirstOpenCVApp.png]
+[http://javacv.googlecode.com/svn/wiki/Ex1MyFirstOpenCVApp.png]
 
 You can find code for the `Ex2MyFirstGUIApp` example [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter01/Ex2MyFirstGUIApp.scala here].
