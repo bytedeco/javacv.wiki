@@ -23,7 +23,7 @@ It can be easily converted to Java and other languages running on JVM, for insta
 Here is a quick preview that compares an original C++ example in the Cookbook (p. 18) 
 with code in Scala and Java using JavaCV wrapper.
 
-Here is the original C++ example that opens an image (without error cheking), creates a window, 
+Here is the original C++ example that opens an image (without error checking), creates a window,
 displays image in the window, and waits for 5 seconds before exiting.
 
 {{{
@@ -112,16 +112,14 @@ Individual examples roughly correspond to sections within each chapter.
 =List of Examples=
 
  * [OpenCV2_Cookbook_Examples_Chapter_1 Chapter 1]
-   # *`Ex01MyFirstOpenCVApp`* - load an image and show it in a window (CanvasFrame)
-   # *`Ex2MyFirstGUIApp`* - Simple GUI application build using Scala Swing. The application has two buttons on the left
-                        "Open Image" and "Process". The opened image is displayed in the middle. When "Process" button
-                        is pressed the image is flipped upside down and its red and blue channels are swapped.
+   * *`Ex1MyFirstOpenCVApp`* - load an image and show it in a window (CanvasFrame)
+   * *`Ex2MyFirstGUIApp`* - Simple GUI application build using Scala Swing. The application has two buttons on the left "Open Image" and "Process". The opened image is displayed in the middle. When "Process" button is pressed the image is flipped upside down and its red and blue channels are swapped.
  * Chapter 2
-   * *`Ex01Salt`* - Set individual, randomly selected, pixels to a fixed value. Use ImageJ's ImageProcessor to access pixels.
-   * *`Ex02ColorReduce`* - Reduce colors in the image by modifying color values in all bands the same way.
-   * *`Ex03Sharpen`* - Use kernel convolution to sharpen an image: `filter2D()`.
-   * *`Ex04BlendImages`* - Blend two images using weighted addition: `cvAddWeighted()`.
-   * *`Ex05ROILogo`* - Paste small image into a larger one using a region of interest: `IplROI` and `cvCopy()`.
+   * *`Ex1Salt`* - Set individual, randomly selected, pixels to a fixed value. Use ImageJ's ImageProcessor to access pixels.
+   * *`Ex2ColorReduce`* - Reduce colors in the image by modifying color values in all bands the same way.
+   * *`Ex3Sharpen`* - Use kernel convolution to sharpen an image: `filter2D()`.
+   * *`Ex4BlendImages`* - Blend two images using weighted addition: `cvAddWeighted()`.
+   * *`Ex5ROILogo`* - Paste small image into a larger one using a region of interest: `IplROI` and `cvCopy()`.
  * ...
  * Chapter 5
    * *`Ex1ErodingAndDilating`* - Morphological erosion and dilation: `cvErode()` and `cvDilate()`.
