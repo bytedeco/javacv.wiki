@@ -199,6 +199,6 @@ However for the sake of completeness an equivalent of a Qt GUI application prese
 As the original, it is a simple frame with two buttons "Open Image" and "Process" on the left.
 Loaded image is displayed in the middle of the frame. The example is using Scala Swing framework, which may be interesting in its own right.
 
-[http://javacv.googlecode.com/svn/wiki/Ex1MyFirstOpenCVApp.png]
+[http://javacv.googlecode.com/svn/wiki/images/Ex1MyFirstOpenCVApp.png]
 
 You can find code for the `Ex2MyFirstGUIApp` example [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter01/Ex2MyFirstGUIApp.scala here].
