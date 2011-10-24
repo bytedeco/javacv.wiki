@@ -1,0 +1,47 @@
+#summary How to call JavaCV from MATLAB
+#labels Featured
+
+= Introduction =
+
+Although we can create objects and call methods of Java directly from MATLAB, it does not support some features like nested classes very well, for which we need to use an alternate syntax.
+
+= Details =
+
+At the command line of MATLAB, after loading JavaCV this way:
+{{{
+>> javaaddpath('/path/to/javacv.jar')
+>> import com.googlecode.javacv.cpp.opencv_core.*
+>> import com.googlecode.javacv.cpp.opencv_imgproc.*
+>> import com.googlecode.javacv.cpp.opencv_highgui.*
+...
+}}}
+we can start calling directly any functions of OpenCV such as 
+{{{
+>> image = cvLoadImage('/path/to/some/image/file.jpg')
+image =
+com.googlecode.javacv.cpp.opencv_core$IplImage[address=0x7fe6f91c42b0,position=0,capacity=0,deallocator=null]
+>> image.width()
+ans =
+   512
+>> image.height()
+ans =
+   512
+}}}
+However, MATLAB does not support nested classes very well. To create a native array of ten `CvPoint`, for example, we would have to call:
+{{{
+>> pts = javaObject('com.googlecode.javacv.cpp.opencv_core$CvPoint', 10);
+>> pts.capacity()
+ans =
+    10
+}}}
+and similarly to call static methods of nested classes, e.g.:
+{{{
+>> mat = javaMethod('create', 'com.googlecode.javacv.cpp.opencv_core$CvMat', 3, 3)
+mat =
+[ 0.0, 0.0, 0.0
+  0.0, 0.0, 0.0
+  0.0, 0.0, 0.0 ]
+}}}
+to create a 3x3 `CvMat` object.
+
+Otherwise, the syntax is nearly identical to Java or Scala.
