@@ -63,6 +63,7 @@ CvCapture *cap = cvCreateFileCapture("lena.avi");
 </td><td>
 {{{
 OpenCVFrameGrabber grabber = new OpenCVFrameGrabber("lena.avi");
+grabber.start();
 }}}
 </td></tr>
 
@@ -73,6 +74,7 @@ CvCapture *cap = cvCreateCameraCapture(0);
 </td><td>
 {{{
 OpenCVFrameGrabber grabber = new OpenCVFrameGrabber(0);
+grabber.start();
 }}}
 </td></tr>
 
@@ -121,6 +123,7 @@ FrameRecorder recorder = new OpenCVFrameRecorder("out.avi", 320, 240);
 recorder.setCodecID(CV_FOURCC('M','J','P','G'));
 recorder.setFrameRate(15);
 recorder.setPixelFormat(1);
+recorder.start();
 }}}
 </td></tr>
 
