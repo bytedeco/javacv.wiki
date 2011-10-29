@@ -29,10 +29,9 @@ ans =
 }}}
 However, MATLAB does not support nested classes very well. To create a native array of ten `CvPoint`, for example, we would have to call:
 {{{
->> pts = javaObject('com.googlecode.javacv.cpp.opencv_core$CvPoint', 10);
->> pts.capacity()
+>> pts = javaObject('com.googlecode.javacv.cpp.opencv_core$CvPoint', 10)
 ans =
-    10
+(0, 0) (0, 0) (0, 0) (0, 0) (0, 0) (0, 0) (0, 0) (0, 0) (0, 0) (0, 0)
 }}}
 and similarly to call static methods of nested classes, e.g.:
 {{{
