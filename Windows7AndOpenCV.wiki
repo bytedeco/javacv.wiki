@@ -9,13 +9,27 @@ Some issues arise with OpenCV under Windows 7, while unrelated to JavaCV, freque
 
 ==I get weird errors like `UnsatisfiedLinkError`, `NoClassDefFoundError`, `Can't find dependent libraries`, or even `%1 is not a valid Win32 application`==
 
-Your system is probably missing the runtime components for Microsoft Visual C++ 2010, which are *not* distributed as part of the precompiled package of OpenCV 2.3.1:
- * [http://www.microsoft.com/download/en/details.aspx?id=5555 Microsoft Visual C++ 2010 Redistributable Package (x86)]
- * [http://www.microsoft.com/download/en/details.aspx?id=14632 Microsoft Visual C++ 2010 Redistributable Package (x64)]
+Please follow the instructions below to setup OpenCV properly.
+  # Install the runtime components for Microsoft Visual C++ 2010: 
+    * [http://www.microsoft.com/download/en/details.aspx?id=5555 Microsoft Visual C++ 2010 Redistributable Package (x86)]
+    * [http://www.microsoft.com/download/en/details.aspx?id=14632 Microsoft Visual C++ 2010 Redistributable Package (x64)]
+  # Extract [http://sourceforge.net/projects/opencvlibrary/files/opencv-win/2.3.1/OpenCV-2.3.1-win-superpack.exe/download OpenCV-2.3.1-win-superpack.exe] inside the root directory `C:\`
+  # Append the following to your system PATH,
+    * for a 64-bit version of the JDK:
+{{{
+C:\opencv\build\common\tbb\intel64\vc10\;C:\opencv\build\x64\vc10\bin\;
+}}}
+    * for a 32-bit version of the JDK:
+{{{
+C:\opencv\build\common\tbb\ia32\vc10\;C:\opencv\build\x86\vc10\bin\;
+}}}
+   * by following these instructions:
+      * [http://www.java.com/en/download/help/path.xml How do I set or change the PATH system variable?]
+   * and please make sure *exactly one* semi-colon separates each path.
+  # Reboot Windows.
 
-Also please make sure OpenCV's DLLs as well as Intel TBB's `tbb.dll` file (the ones found under directories named `vc10` and corresponding to your Java's bitness) are placed in the system PATH:
-
- * [http://www.java.com/en/download/help/path.xml How do I set or change the PATH system variable?]
+Yes, OpenCV should come with an installer that does this for us, and old versions used to come with an installer, but not newer versions. Please file a ticket here:
+  * [https://code.ros.org/trac/opencv/ OpenCV Issue Tracker]
 
 ==I cannot capture from my Webcam using `opencv_highgui` or `OpenCVFrameGrabber`==
 
