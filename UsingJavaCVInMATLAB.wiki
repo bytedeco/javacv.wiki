@@ -7,7 +7,7 @@ Although we can create objects and call methods of Java directly from MATLAB, it
 
 = Details =
 
-At the command line of MATLAB, after loading JavaCV this way:
+At the command line of MATLAB, after copying all the JAR files (`javacpp.jar`, `javacv.jar`, and `javacv-*.jar`) to some directory of your choice (_e.g._: `/path/to/`) and after loading JavaCV this way:
 {{{
 >> javaaddpath('/path/to/javacv.jar')
 >> import com.googlecode.javacv.cpp.opencv_core.*
@@ -18,14 +18,7 @@ At the command line of MATLAB, after loading JavaCV this way:
 we can start calling directly any functions of OpenCV such as 
 {{{
 >> image = cvLoadImage('/path/to/some/image/file.jpg')
-image =
-com.googlecode.javacv.cpp.opencv_core$IplImage[address=0x7fe6f91c42b0,position=0,capacity=0,deallocator=null]
->> image.width()
-ans =
-   512
->> image.height()
-ans =
-   512
+image = IplImage[width=512,height=512,depth=8,nChannels=3]
 }}}
 However, MATLAB does not support nested classes very well. To create a native array of ten `CvPoint`, for example, we would have to call:
 {{{
