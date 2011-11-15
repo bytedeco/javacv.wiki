@@ -38,7 +38,7 @@ Once you have IDEA installed you can install IDEA's Scala plugin.
   
 ==Getting the OpenCV Cookbook Examples for JavaCV==
 The OpenCV Cookbook Examples for JavaCV are available through Subversion code repository. 
-You can download it isung IDEA, described in next section, or you can also use your favorite Subversion client follwing information on the examples [https://code.google.com/p/javacv/source/checkout Source] page.
+You can download it using IDEA, described in next section, or you can also use your favorite Subversion client following information on the examples [https://code.google.com/p/javacv/source/checkout Source] page.
 
 ==Downloading Examples using IDEA==
 
@@ -51,8 +51,8 @@ You can download it isung IDEA, described in next section, or you can also use y
   # Confirm checkout options (default should be fine)
   # Confirm repository format version (default should be fine)
   # Wait for IDEA to download the examples
-  # Once download is finished, IDEA will ask you whether to create a project for the examples. Select `No` since the checkout already has project definintion.
-  # Select from manu `File` > `Open Project...` and select the folder where you have checked out the code.
+  # Once download is finished, IDEA will ask you whether to create a project for the examples. Select `No` since the checkout already has project definition.
+  # Select from the menu `File` > `Open Project...` and select the folder where you have checked out the code.
 
 ==...==
 ...
@@ -197,8 +197,11 @@ You can see example of that in `Ex2MyFirstGUIApp`, see next section.
 It is not an intention of this module to describe how to create GUI applications in Scala or Java.
 However for the sake of completeness an equivalent of a Qt GUI application presented in the Cookbook is provided.
 As the original, it is a simple frame with two buttons "Open Image" and "Process" on the left.
-Loaded image is displayed in the middle of the frame. The example is using Scala Swing framework, which may be interesting in its own right.
-
-[http://javacv.googlecode.com/svn/wiki/images/Ex1MyFirstOpenCVApp.png]
+Loaded image is displayed in the middle of the frame.
+The example is using Scala Swing framework, which may be interesting in its own right.
+The framework enables writing a more concise Swing code, in this particular example Java core requires about 30% more characters to achieve the same result.
 
 You can find code for the `Ex2MyFirstGUIApp` example [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter01/Ex2MyFirstGUIApp.scala here].
+For the sake of comparison an equivalent Java code is also [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter01/Ex2MyFirstGUIAppJava.java available].
+
+[http://javacv.googlecode.com/svn/wiki/images/Ex1MyFirstOpenCVApp.png]
