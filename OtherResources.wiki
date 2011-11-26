@@ -10,6 +10,7 @@ Please let me know of any missing, new, or incorrect link! Thank you
 
 = Details =
 
+ * [http://www.mon-club-elec.fr/pmwiki_reference_lib_javacvPro/pmwiki.php javacvPro, librairie Processing]
  * [http://critterbot.rl-community.org/software/zephyr/zephyr-gallery JavaCV in the Eclipse framework and Zephyr]
  * [http://code.google.com/p/javacv-examples/ Examples of using JavaCV / OpenCV library on Java Virtual Machine]
  * [http://www.cs.brown.edu/courses/csci1290/results/final/sbnguyen/ OpenCV with Android/Java]
