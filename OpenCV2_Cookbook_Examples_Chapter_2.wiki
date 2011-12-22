@@ -1,0 +1,204 @@
+#summary JavaCV versions of C++ examples from Chapter 2 of the book "OpenCV2 Computer Vision Applications Programming Cookbook" titled "Manipulating the Pixels"
+#labels Work-in-progress
+
+||[OpenCV2_Cookbook_Examples_Chapter_1 <Previous: Chapter 1] || *Chapter 2: Manipulating the Pixels* || [OpenCV2_Cookbook_Examples_Chapter_3 Next: Chapter 3>] ||
+
+<wiki:toc max_depth="2" />
+
+= Introduction =
+
+The second chapter of the OpenCV2 Cookbook deals with manipulating individual pixels in images.
+The OpenCV library provides many algorithms to operate on images. 
+However, you may have need to access and manipulate individual pixels to create custom algorithms.
+The chapter cover three types of pixel manipulation:
+ * [#Accessing_Pixel_Values Accessing pixel values]
+ * [#Filtering_Using_Linear_Combination_of_Neighborhood_Pixels Filtering using linear combination of neighborhood pixels]
+ * [#Performing_Simple_Image_Arithmetic Image arithmetic]
+
+It also describes how to [#Defining_Region_of_Interest define a region of interest] to process only a portion of an image.
+
+= Accessing Pixel Values =
+
+The Cookbook describes an approach that is specific to using the OpenCV from C++.
+It is not applicable to other languages, not even C. 
+Here, we present an equivalent way of accessing individual pixels in the image using images represented as a `CvMat` object.
+
+`CvMat` can access pixels in a couple of ways, different ones are suitable in different situations:
+ * by specifying `(x,y)` or `(column, raw)` coordinates, for use with gray level images
+ * by specifying `(x,y,channel)` or `(column, raw, channel)` for multichannel images, for instance, color images
+ * by directly indexing stored values. 
+
+The first two approaches are straightforward. To iterate over pixels and channel values you need know number of columns (`CvMat.cols`), number of rows (`CvMat.rows`), and number of channels (`CvMat.channels`).
+
+The third approach, directly indexing stored values, is used in examples below. The key thing you need to remember is that pixel values are stored row by row. For instance, if you need to compute index of a pixel in a specific `column` and `row`, you will multiply the `row` index by the number of columns (`CvMat.cols`) and add `column` index:
+{{{
+val index = (row * image.cols) + column
+val v = image.get(index)
+}}}
+This works well for gray-level images. For color images, and multichannel images in general, you also need to take into account which channel value you are accessing. Pixel values for each channel are stored next to each other, so to compute offset into the CvMat to extract a value of `(row, column, channel)` you use the following:
+{{{
+val index = (row * image.cols) + column
+val offset = index * image.channels + channel
+val v = image.get(offset)    
+}}}
+
+==Example: Adding Salt Noise==
+In the `Ex01Salt` example we add a 'salt' noise to the image. 
+Only a few randomly selected pixels are modified. 
+To determine which pixel will have noise added, we generate random numbers in a range `0` to number of pixels minus one.
+In this case it is easiest to access pixels by using pixel offset from the beginning of the image 
+{{{
+// Place 'n' white spots at random locations
+val size = image.rows * image.cols
+val nbChannels = image.channels
+val random = new Random
+for (i <- 1 to n) {
+    // Create random index of a pixel
+    val index = random.nextInt(size)
+    val offset = index * nbChannels
+    // Set it to white by setting each of the channels to max (255)
+    for (i <- 0 until nbChannels) {
+        image.put(offset + i, 255)
+    }
+}
+}}}
+
+See example [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter02/Ex1Salt.scala Ex01Salt] for details.
+
+Here are the input image and the output image with added salt noise:
+
+[http://javacv.googlecode.com/svn/wiki/images/boldt.jpg]
+[http://javacv.googlecode.com/svn/wiki/images/Ch2_Ex1Salt_output.png]
+
+==Example: Color Reduction==
+This example is reducing number of color in an image using a side effect of integer division. An integer divided by an integer is an integer, rather than a floating point number, the fractional part that may result from division is discarded. The integer division in C++ works the same in Java and Scala, though in other languages it may work differently.
+
+Assume that `v` is a current integer value of a color, in the range 0 to 255, and that `div` is an integer determining color reduction. For instance, if `div=4` the number of color components in each channel will be reduced from 256 to `256/div` = `64`. The reduction is achieved applying following formula to each value, in each channel:
+{{{
+val newV = v / div * div + div / 2    
+}}}
+
+Since we do not care here about location of pixels or channels, each is processed the same way, we simply iterate over all values in the CvMat object applying the same formula. 
+{{{
+// Total number of elements, combining components from each channel
+val nbElements = image.rows * image.cols * image.channels
+for (i <- 0 until nbElements) {
+    // Get value as integer
+    val v = image.get(i).toInt
+    // Use integer division to reduce number of values
+    val newV = v / div * div + div / 2
+    // Put back into the image
+    image.put(i, newV)
+}
+}}}
+See example [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter02/Ex2ColorReduce.scala Ex02ColorReduce] for details.
+
+Here are the input image and the output image with reduced number of colors:
+
+[http://javacv.googlecode.com/svn/wiki/images/boldt.jpg]
+[http://javacv.googlecode.com/svn/wiki/images/Ch2_Ex2ColorReduce_output.png]
+
+
+= Filtering Using Linear Combination of Neighborhood Pixels =
+Frequently we want to modify pixel value depending on the values of its neighbors. One particular case of that is when the new value of a pixel is a linear combination of its neighbor values. This can be used to reduce noise, enhance appearance, or detect certain feature, for instance, edges.
+
+The approach has two steps. First a kernel is constructed describing the linear combination of the neighborhood pixels. Then it is applied to neighborhood of each pixel in the image. 
+
+==Example: Image Sharpening== 
+Here is a n example of sharpening an image using linear filtering:
+{{{
+    // Read input image
+    val image = loadAndShowOrExit(new File("../data/boldt.jpg"), CV_LOAD_IMAGE_COLOR)
+
+    // Define output image
+    val dest = cvCreateImage(cvGetSize(image), image.depth, 3)
+
+    // Construct sharpening kernel, all unassigned values are 0
+    val kernel = CvMat.create(3, 3, CV_32F)
+    kernel.put(1, 1, 5)
+    kernel.put(0, 1, -1)
+    kernel.put(2, 1, -1)
+    kernel.put(1, 0, -1)
+    kernel.put(1, 2, -1)
+
+    // Filter the image
+    filter2D(image, dest, -1, kernel, new CvPoint(-1, -1), 0, BORDER_DEFAULT)
+
+    // Display
+    show(dest, "Sharpened")
+}}}
+See example [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter02/Ex3Sharpen.scala Ex03Sharpen] for details.
+
+Here are the input image and the sharpened output image:
+
+[http://javacv.googlecode.com/svn/wiki/images/boldt.jpg]
+[http://javacv.googlecode.com/svn/wiki/images/Ch2_Ex3Sharpen_output.png]
+
+= Performing Simple Image Arithmetic =
+Images can be combined in several ways to create new images. For instance they can be added, subtracted, multiplied, or divided. 
+Details are covered on pages 59-63 of the Cookbook. In this case JacaCV API calls are very similar to ones presented in the Cookbook.
+
+==Example: Blending of Images==
+Following example show the use of weighted addition:
+{{{
+// Read input images
+val image1 = ...
+val image2 = ...
+
+// Define output image
+val result = cvCreateImage(cvGetSize(image1), image1.depth, 3)
+
+// Create blended image
+cvAddWeighted(image1, 0.7, image2, 0.9, 0.0, result)
+
+// Display
+show(result, "Blended")    
+}}}
+See example [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter02/Ex4BlendImages.scala Ex4BlendImages] for details. 
+The example illustrates creation of composite images. It adds simulated rain to an image.
+Here are the input images:
+
+[http://javacv.googlecode.com/svn/wiki/images/boldt.jpg]
+[http://javacv.googlecode.com/svn/wiki/images/rain.jpg]
+
+And the output composite image with simulated rain.
+
+[http://javacv.googlecode.com/svn/wiki/images/Ch2_Ex5BlendImages_output.png]
+
+= Defining Region of Interest =
+Processing can be applied only to a portion of an image also called Region of interest or ROI. On pages 63 to 67, the Cookbook discusses this process in more details.
+
+==Example: Watermarking==
+Here is an example of modifying a small portion of an image. A watermark is added to a corner of the image. Blending of the watermark is controlled with a mask image.
+{{{
+// Read input image
+val logo = loadAndShowOrExit(new File("../data/logo.bmp"), CV_LOAD_IMAGE_COLOR)
+val mask = loadAndShowOrExit(new File("../data/logo.bmp"), CV_LOAD_IMAGE_GRAYSCALE)
+val image = loadAndShowOrExit(new File("../data/boldt.jpg"), CV_LOAD_IMAGE_COLOR)
+
+// Define region of interest that matches the size of the logo
+val roi = new IplROI()
+roi.xOffset(385)
+roi.yOffset(270)
+roi.width(logo.width)
+roi.height(logo.height)
+
+val imageROI = image.roi(roi)
+
+// Combine input image with the logo. Mask is used to control blending.
+cvCopy(logo, imageROI, mask)
+
+// Display
+show(image, "With Logo")    
+}}}
+See example [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter02/Ex5ROILogo.scala Ex5ROILogo] for details.
+
+Here the logo image added to the input images:
+
+[http://javacv.googlecode.com/svn/wiki/images/logo.png]
+
+And the output composite image with a watermark.
+
+[http://javacv.googlecode.com/svn/wiki/images/Ch2_Ex5ROILogo_output.png]
+
+||[OpenCV2_Cookbook_Examples_Chapter_1 <Previous: Chapter 1] || [OpenCV2_Cookbook_Examples_Chapter_3 Next: Chapter 3>] ||
