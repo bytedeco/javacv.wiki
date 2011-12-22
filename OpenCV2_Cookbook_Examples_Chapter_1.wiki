@@ -1,6 +1,8 @@
 #summary JavaCV versions of C++ examples from Chapter 1 of the book "OpenCV2 Computer Vision Applications Programming Cookbook" titled "Playing with Images"
 #labels Work-in-progress
 
+||[OpenCV2_Cookbook_Examples <Previous: Introduction] || *Chapter 1: Playing with Images* || [OpenCV2_Cookbook_Examples_Chapter_2 Next: Chapter 2>] ||
+
 <wiki:toc max_depth="2" />
 
 = Introduction =
@@ -205,3 +207,5 @@ You can find code for the `Ex2MyFirstGUIApp` example [https://code.google.com/p/
 For the sake of comparison an equivalent Java code is also [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter01/Ex2MyFirstGUIAppJava.java available].
 
 [http://javacv.googlecode.com/svn/wiki/images/Ex1MyFirstOpenCVApp.png]
+
+||[OpenCV2_Cookbook_Examples <Previous: Introduction] || [OpenCV2_Cookbook_Examples_Chapter_2 Next: Chapter 2>] ||
