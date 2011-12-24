@@ -60,12 +60,17 @@ You can download it using IDEA, described in next section, or you can also use y
 ...
 
 ==Installing OpenCV and JavaCV Libraries==
-Now you need to get OpenCV and JavaCV libraries.
-The recommended way is to use  pre-configured combined OpenCV+JavaCV binaries that can be downloaded with the examples. 
-The archive contains all the needed native dependencies for OpenCV and JavaCV in a single directory. 
-It is intended to be extracted into a `sandbox` subdirectory under the `OpenCV2_Cookbook` directory 
-Make sure that they the binaries are in `sandbox` not in its subdirectory. 
-You project structure should look like this `[image]`.
+Now you need to get OpenCV and JavaCV libraries. The key is that both OpenCV and JavaCV native binaries are in the executable path when running examples. This can be achieved in a cun be achieved in acuple of ways and is system dependent. One of the ways is described next.
+
+For the sake of this tutorial we assume that you extract all native binaries for OpenCV and JavaCV into the `sandbox` directory. 
+ * For OpenCV simply copy all native binaries for your system and architecture to `sandbox`. For instance, on Windows, those will be DLLs like `opencv_core231.dll`, `opencv_highgui231.dll`, and so on.
+ * For JavaCV: 
+   * You will need to first extract them from `javacv-bin-*.zip` that you can download [https://code.google.com/p/javacv/downloads/list here]. 
+   * Look through the content of `javacv-bin-*.zip` and find a JAR with native binaries for your system, For instance, in case 64 bit windows, it would be `javacv-windows-x86_64.jar`, for 32-bit Linux, it would be `javacv-linux-x86.jar`, and so on.
+   * Extract content of that JAR (it is a ZIP file, you may change extension from *.jar to *.zip). It will create directory structure like: `com/googlecode/javacv/cpp/{architecture_name}` (for instance for 64-bit windows it will be `com\googlecode\javacv\cpp\windows-x86_64`
+   * Copy content of that into the `sandbox` directory. For instance, on Windows it would be DLLs like `jniARToolKitPlus.dll`, `jniopencv_core.dll`, and so on.
+
+Make sure that all native binaries are in `sandbox` not in its subdirectory. 
 
 ==Setup Working Directory==
 
@@ -89,8 +94,8 @@ Exception in thread "main" java.lang.UnsatisfiedLinkError: no jniopencv_core in 
 	at java.lang.ClassLoader.loadLibrary(ClassLoader.java:...
 }}}	
 This means that you native binaries are not setup correctly. Make sure that you follow instructions in section
-[OpenCV2_Cookbook_Examples_Chapter_1.wiki#Installing_OpenCV_and_JavaCV_Libraries Installing OpenCV and JavaCV Libraries] and
-in [OpenCV2_Cookbook_Examples_Chapter_1.wiki#Setup_Working_Directory Setup_Working_Directory]
+[Installing_OpenCV_and_JavaCV_Libraries Installing OpenCV and JavaCV Libraries] and
+in [Setup_Working_Directory Setup_Working_Directory]
 
 ===NullPointerException in CanvasFrame.showImage()===
 If you get an error message that looks like this
