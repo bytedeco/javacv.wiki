@@ -94,8 +94,8 @@ Exception in thread "main" java.lang.UnsatisfiedLinkError: no jniopencv_core in 
 	at java.lang.ClassLoader.loadLibrary(ClassLoader.java:...
 }}}	
 This means that you native binaries are not setup correctly. Make sure that you follow instructions in section
-[Installing_OpenCV_and_JavaCV_Libraries Installing OpenCV and JavaCV Libraries] and
-in [Setup_Working_Directory Setup_Working_Directory]
+[#Installing_OpenCV_and_JavaCV_Libraries] and
+in [#Setup_Working_Directory]
 
 ===NullPointerException in CanvasFrame.showImage()===
 If you get an error message that looks like this
