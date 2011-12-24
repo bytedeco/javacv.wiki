@@ -72,6 +72,8 @@ For the sake of this tutorial we assume that you extract all native binaries for
 
 Make sure that all native binaries are in `sandbox` not in its subdirectory. 
 
+An alternative way to to setup JavaCV binaries is to add system dependent `javacv-*.jar` to project class path (for instance, in case 64 bit windows, it would be `javacv-windows-x86_64.jar`).
+
 ==Setup Working Directory==
 
 And the very last step of setup, configure default startup directory. 
