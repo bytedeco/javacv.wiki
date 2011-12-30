@@ -1,5 +1,5 @@
 #summary JavaCV versions of C++ examples from book "OpenCV2 Computer Vision Applications Programming Cookbook"
-#labels Work-in-progress
+#labels Featured,Work-in-progress
 || *Introduction* || [OpenCV2_Cookbook_Examples_Chapter_1 Next: Chapter 1>] ||
 
 <wiki:toc max_depth="1" />
@@ -95,6 +95,11 @@ public class MyFirstOpenCVApp {
 }
 }}}
 
+=OpenCV Documentation is Your Friend=
+When converting OpenCV C/C++ API calls to JavaCV first take a look at [ConvertingOpenCV Hints for Converting OpenCV C/C++ code to JavaCV]. Look through other JavaCV wiki pages, for instance, [WhereIsFeatureXOfOpenCV Where is Feature X of OpenCV].
+
+If you are looking for a particular OpenCV operation, use the [http://opencv.itseez.com/ OpenCV documentation]. The Quick Search box is particulary helpful. The documentation contains descriptions of alternative ways how C/C++ OpenCV API can be used. The JavaCV equivalent is typically similar to the OpenCV C API.
+
 =How to use JavaCV Examples=
 This example module is intended as a companion to the Cookbook. The recommended way is to read the Cookbook and refer to JavaCV examples when in doubt how to translate the Cookbook’s C++ code to JavaCV. The Cookbook provides explanation how the algorithms work. The JavaCV examples provide only very brief comments.
 
@@ -140,6 +145,6 @@ Individual examples roughly correspond to sections within each chapter.
 =Why Scala?=
 [http://www.scala-lang.org Scala] was chosen since it is more expressive than Java. You can achieve the same result with smaller amount of code. Smaller boilerplate code makes examples easier to read and understand. Unlike many other JVM languages, compiled Scala code is fast, on par with Java. Custom image processing code may require loops over image pixels. Specialized Scala compiler plugins, like [https://code.google.com/p/scalacl/wiki/ScalaCLPlugin ScalaCL], can optimize and significantly speed up execution of loops. 
 Scala supports writing of scripts, code that can be executed without explicit compiling. Scala also has a console, called REPL, where single lines of code can be typed in and executed on a spot. Both of those features make prototyping of OpenCV-based programs easier in Scala than in Java.
-Last but not least, IDE support for Scala reached level of maturity allowing easy creation, modification, and execution of Scala code. In particular, the Scala plugin for JetBrains IDEA works very well. Scala plugins Eclipse and NetBeans are also improving.
+Last but not least, IDE support for Scala reached level of maturity allowing easy creation, modification, and execution of Scala code. In particular, the [http://blog.jetbrains.com/scala/ Scala plugin] for [http://www.jetbrains.com/idea/ JetBrains IDEA] works very well. Scala plugins for [http://scala-ide.org/index.html Eclipse] and [http://wiki.netbeans.org/Scala NetBeans] are also improving.
 
 || [OpenCV2_Cookbook_Examples_Chapter_1 Next: Chapter 1>] ||
