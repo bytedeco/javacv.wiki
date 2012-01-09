@@ -14,19 +14,6 @@ Please follow the instructions below to setup OpenCV properly.
     * [http://www.microsoft.com/download/en/details.aspx?id=5555 Microsoft Visual C++ 2010 Redistributable Package (x86)]
     * [http://www.microsoft.com/download/en/details.aspx?id=14632 Microsoft Visual C++ 2010 Redistributable Package (x64)]
   # Extract [http://sourceforge.net/projects/opencvlibrary/files/opencv-win/2.3.1/OpenCV-2.3.1-win-superpack.exe/download OpenCV-2.3.1-win-superpack.exe] inside the root directory `C:\`
-  # Append the following to your system PATH,
-    * for a 64-bit version of the JDK:
-{{{
-C:\opencv\build\common\tbb\intel64\vc10\;C:\opencv\build\x64\vc10\bin\;
-}}}
-    * for a 32-bit version of the JDK:
-{{{
-C:\opencv\build\common\tbb\ia32\vc10\;C:\opencv\build\x86\vc10\bin\;
-}}}
-   * by following these instructions:
-      * [http://www.java.com/en/download/help/path.xml How do I set or change the PATH system variable?]
-   * and please make sure *exactly one* semi-colon separates each path.
-  # Reboot Windows.
 
 Yes, OpenCV should come with an installer that does this for us, and old versions used to come with an installer, but not newer versions. Please file a ticket here:
   * [https://code.ros.org/trac/opencv/ OpenCV Issue Tracker]
@@ -37,4 +24,4 @@ OpenCV uses Video for Windows, which does not always work properly under Windows
 
 ==I get an `EXCEPTION_ACCESS_VIOLATION` when calling `cvCreateFileCapture()` or using `OpenCVFrameGrabber`==
 
-This is a known problem with OpenCV on Windows. Do not use OpenCV to grab frames, use `FFmpegFrameGrabber`.
+This is a known problem with OpenCV on Windows. Do not use OpenCV to grab frames from files, use `FFmpegFrameGrabber` along with the version of FFmpeg indicated in the README.txt file.
