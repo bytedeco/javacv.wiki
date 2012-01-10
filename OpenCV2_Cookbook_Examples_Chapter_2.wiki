@@ -1,5 +1,4 @@
 #summary JavaCV versions of C++ examples from Chapter 2 of the book "OpenCV2 Computer Vision Applications Programming Cookbook" titled "Manipulating the Pixels"
-#labels Work-in-progress
 
 ||[OpenCV2_Cookbook_Examples_Chapter_1 <Previous: Chapter 1] || *Chapter 2: Manipulating the Pixels* || [OpenCV2_Cookbook_Examples_Chapter_3 Next: Chapter 3>] ||
 
@@ -108,7 +107,7 @@ The approach has two steps. First a kernel is constructed describing the linear 
 Here is a n example of sharpening an image using linear filtering:
 {{{
     // Read input image
-    val image = loadAndShowOrExit(new File("../data/boldt.jpg"), CV_LOAD_IMAGE_COLOR)
+    val image = loadAndShowOrExit(new File("data/boldt.jpg"), CV_LOAD_IMAGE_COLOR)
 
     // Define output image
     val dest = cvCreateImage(cvGetSize(image), image.depth, 3)
@@ -172,9 +171,9 @@ Processing can be applied only to a portion of an image also called Region of in
 Here is an example of modifying a small portion of an image. A watermark is added to a corner of the image. Blending of the watermark is controlled with a mask image.
 {{{
 // Read input image
-val logo = loadAndShowOrExit(new File("../data/logo.bmp"), CV_LOAD_IMAGE_COLOR)
-val mask = loadAndShowOrExit(new File("../data/logo.bmp"), CV_LOAD_IMAGE_GRAYSCALE)
-val image = loadAndShowOrExit(new File("../data/boldt.jpg"), CV_LOAD_IMAGE_COLOR)
+val logo = loadAndShowOrExit(new File("data/logo.bmp"), CV_LOAD_IMAGE_COLOR)
+val mask = loadAndShowOrExit(new File("data/logo.bmp"), CV_LOAD_IMAGE_GRAYSCALE)
+val image = loadAndShowOrExit(new File("data/boldt.jpg"), CV_LOAD_IMAGE_COLOR)
 
 // Define region of interest that matches the size of the logo
 val roi = new IplROI()
