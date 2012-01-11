@@ -46,7 +46,26 @@ The OpenCV Cookbook Examples for JavaCV are available through Subversion code re
   # Confirm repository format version (default should be fine)
   # Wait for IDEA to download the examples
   # Once download is finished, IDEA will ask you whether to create a project for the examples. Select `No` since the checkout already has project definition.
+  
+==Load `java-examples` Project into IDEA==
   # Select from the menu `File` > `Open Project...` and select the folder where you have checked out the code.
+  
+==Customize Default Working Directory for Running Examples==
+Most of the examples attempt to load sample images from a path hard coded in the source code. You may see image paths like this:
+{{{
+// read an image
+val image = cvLoadImage("data/boldt.jpg")  
+}}}
+The examples assume that the working directory is `javacv-examples\OpenCV2_Cookbook`, and the sample images are in subdirectory `data`. 
+
+By default IDEA will assign a working directory to project directory, that is `javacv-examples`. 
+Fortunetely it is easy to change it. After opening `javacv-examples` project in IDEA:
+ # Select `Run` > `Edit Configurations...`
+ # Expand `Defaults` node
+ # Select `Application`
+ # In the `Working directory` field type `$MODULE_DIR$`
+
+This will, by default, execure programs with their working directory set to their module directory. In our case, the module is `OpenCV2_Cookbook`. Variable `$MODULE_DIR$` represents path to a module home directory. 
 
 ==Run the Examples==
 
@@ -79,7 +98,7 @@ Congratulations, your first JavaCV application actually started but had trouble 
 The `Ex1MyFirstOpenCVApp` is very simple and does not check if image was actually loaded.
 If it was not the `image` variable is set to `null`.
 It is then passed to CanvasFrame and is causing an exception.
-You may need to check if the image is in the right place in the relation to the startup directory.
+You may need to check if the image is in the right place in the relation to the startup directory. Make sure that you read section [#Customize_Default_Working_Directory_for_Running_Examples Customize Default Working Directory for Running Examples] above.
 
 = Loading, Displaying, and Saving Images with JavaCV =
 
