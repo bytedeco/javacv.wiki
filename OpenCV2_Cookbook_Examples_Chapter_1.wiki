@@ -96,8 +96,8 @@ Exception in thread "main" java.lang.NullPointerException
 }}}
 Congratulations, your first JavaCV application actually started but had trouble loading an image.
 The `Ex1MyFirstOpenCVApp` is very simple and does not check if image was actually loaded.
-If it was not the `image` variable is set to `null`.
-It is then passed to CanvasFrame and is causing an exception.
+If image is not found or cannot be loaded method `cvLoadImage` returns `null`, so value `image` is set to `null`. 
+It is then passed to `CanvasFrame` and is causing an exception.
 You may need to check if the image is in the right place in the relation to the startup directory. Make sure that you read section [#Customize_Default_Working_Directory_for_Running_Examples Customize Default Working Directory for Running Examples] above.
 
 = Loading, Displaying, and Saving Images with JavaCV =
