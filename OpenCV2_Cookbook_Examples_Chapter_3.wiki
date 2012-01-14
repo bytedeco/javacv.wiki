@@ -1,5 +1,4 @@
 #summary JavaCV versions of C++ examples from Chapter 3 of the book "OpenCV2 Computer Vision Applications Programming Cookbook" titled "Processing Images with Classes"
-#labels Work-in-progress
 
 ||[OpenCV2_Cookbook_Examples_Chapter_2 <Previous: Chapter 2] || *Chapter 3: Processing Images with Classes* || [OpenCV2_Cookbook_Examples_Chapter_4 Next: Chapter 4>] ||
 
