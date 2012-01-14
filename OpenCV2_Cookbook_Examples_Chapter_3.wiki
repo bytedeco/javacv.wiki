@@ -79,20 +79,20 @@ Conversion between color spaces can be done with a single call
 {{{
 cvCvtColor(rgbImage, labImage, CV_BGR2Lab)   
 }}}
-The simplicity can be deceiving. Function `cvCvtColor` expects that the output image is of the same type as input. The an RGB color is typically represented by three 8-bit unsigned integers, that is, each band, red, green, and blue, takes integer values in the range from 0 to 255. However, a color in CIE L*a*b* color space is typically represented by floating point numbers. L* is in range 0 to 100, a* and b* are in range -100 to 100. Since `cvCvtColor` expects input and output image to be of the same type, things get a bit complicated. If the input is a regular RGB color image, unsigned 8-bit bit per channel, `cvCvtColor` scales and shifts L*, a*, and b* values to fit within unsigned 8-bit bit range 0-255: L <- L*255/100,  a <- a + 128, b <- b + 128. One of the premises of L*a*b* is that color differences there are "linear" with human perception. Note that when converting to L*a*b* unsigned 8-bit bit, the L* was scaled differently than a* and b*, you need to keep this in mind when making color distance calculations. To avoid all those issues you can first convert RGB image to use floating point channels than convert to L*a*b* using `cvCvtColor`. in this case L*a*b* are not scaled and are within their normal range.
+The simplicity can be deceiving. Function `cvCvtColor` expects that the output image is of the same type as input. The an RGB color is typically represented by three 8-bit unsigned integers, that is, each band, red, green, and blue, takes integer values in the range from 0 to 255. However, a color in CIE `L*a*b*` color space is typically represented by floating point numbers. `L*` is in range 0 to 100, `a*` and `b*` are in range -100 to 100. Since `cvCvtColor` expects input and output image to be of the same type, things get a bit complicated. If the input is a regular RGB color image, unsigned 8-bit bit per channel, `cvCvtColor` scales and shifts L*, a*, and `b*` values to fit within unsigned 8-bit bit range 0-255: L <- L*255/100,  a <- a + 128, b <- b + 128. One of the premises of `L*a*b*` is that color differences there are "linear" with human perception. Note that when converting to `L*a*b*` unsigned 8-bit bit, the `L*` was scaled differently than `a*` and b*, you need to keep this in mind when making color distance calculations. To avoid all those issues you can first convert RGB image to use floating point channels than convert to `L*a*b*` using `cvCvtColor`. in this case `L*a*b*` are not scaled and are within their normal range.
 
-Since example in the OpenCV2 Cookbook used 8-bit per channel color image, the JavaCV example does the same, but compensates for that in distance calculations by scaling back the L* channel to be comparable with a* and b*. 
+Since example in the OpenCV2 Cookbook used 8-bit per channel color image, the JavaCV example does the same, but compensates for that in distance calculations by scaling back the `L*` channel to be comparable with `a*` and b*. 
 
-One additional thing to keep in mind is that the OpenCV stores RGB channels in reverse order, that is, they are actually stored as BGR. Notice that code snippet above is using flag `CV_BGR2Lab`. The L*a*b* images are stored in normal order. Unlike the Example 1 that used [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter03/ColorDetector.scala ColorDetector], this example is is using [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter03/ColorDetectorLab.scala ColorDetectorLab]. Now, before iterating over image, the input is first converted to L*a*b*
+One additional thing to keep in mind is that the OpenCV stores RGB channels in reverse order, that is, they are actually stored as BGR. Notice that code snippet above is using flag `CV_BGR2Lab`. The `L*a*b*` images are stored in normal order. Unlike the Example 1 that used [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter03/ColorDetector.scala ColorDetector], this example is is using [https://code.google.com/p/javacv/source/browse/trunk/javacv-examples/OpenCV2_Cookbook/src/opencv2_cookbook/chapter03/ColorDetectorLab.scala ColorDetectorLab]. Now, before iterating over image, the input is first converted to `L*a*b*`
 {{{
 val labImage = cvCreateImage(cvGetSize(rgbImage), rgbImage.depth, 3)
 cvCvtColor(rgbImage, labImage, CV_BGR2Lab)   
 }}}
-The L*a*b* image is converted from OpenCV to ImageJ representation as before
+The `L*a*b*` image is converted from OpenCV to ImageJ representation as before
 {{{
 val src = toColorProcessor(labImage)
 }}}
-The little wrinkle here is that the converter assumes that channel order is inverted, as for RGB images, so the resulting ImageJ image has channels backwards, that is L*a*b* is b*a*L*. A flag for controlling the order could be added to the converter. It is left as it is here to illustrate the issue with inverted RGB order used by OpenCV.
+The little wrinkle here is that the converter assumes that channel order is inverted, as for RGB images, so the resulting ImageJ image has channels backwards, that is `L*a*b*` is `b*a*L*`. A flag for controlling the order could be added to the converter. It is left as it is here to illustrate the issue with inverted RGB order used by OpenCV.
 
 The main loop is the same as before
 {{{
@@ -105,18 +105,18 @@ for (y <- 0 until src.getHeight) {
 }    
 }}}
 
-The channel order and scaling of L* is dealt with in the distance calculations:
+The channel order and scaling of `L*` is dealt with in the distance calculations:
 {{{
 def distance(color: java.awt.Color): Double = {
-    // When converting to 8-bit representation L* is scaled, a* and b* are only shifted.
-    // To make the distance calculations more proportional we scale here L* difference back.
+    // When converting to 8-bit representation `L*` is scaled, `a*` and `b*` are only shifted.
+    // To make the distance calculations more proportional we scale here `L*` difference back.
     abs(_targetLab.bAsUInt8 - color.getRed) +                /* b* */
     abs(_targetLab.aAsUInt8 - color.getGreen) +              /* a* */
     abs(_targetLab.lAsUInt8 - color.getBlue) / 255d * 100d   /* L* */
 }    
 }}} 
 
-Since distances in the L*a*b* color space are different than in RGB color space, the L*a*b* Color Detector's results a different than in the first example.
+Since distances in the `L*a*b*` color space are different than in RGB color space, the `L*a*b*` Color Detector's results a different than in the first example.
 
 [http://javacv.googlecode.com/svn/wiki/images/Ch3_Ex4Lab_output.png]
 
