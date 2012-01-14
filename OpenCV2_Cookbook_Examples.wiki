@@ -126,6 +126,11 @@ Individual examples roughly correspond to sections within each chapter.
    * *`Ex3Sharpen`* - Use kernel convolution to sharpen an image: `filter2D()`.
    * *`Ex4BlendImages`* - Blend two images using weighted addition: `cvAddWeighted()`.
    * *`Ex5ROILogo`* - Paste small image into a larger one using a region of interest: `IplROI` and `cvCopy()`.
+ * [OpenCV2_Cookbook_Examples_Chapter_3 Chapter 3]
+   * *`Ex1ColorDetector`* - Compare RGB colors to some target color, colors that are similar to the target color are assigned to white in the output image, other pixels are set to black.
+   * *`Ex2ColorDetectorSimpleApplication`* - Same processing is the first example, but deomnstrates simple UI.
+   * *`Ex3ColorDetectorMVCApplication`* - Same processing is the first example, but deomnstrates a more elaborated UI.
+   * *`Ex4ConvertingColorSpaces`* - Similar to the first example, but color distance is calculated in `L*a*b*` color space. Illustrates use of `cvCvtColor` function.
  * ...
  * Chapter 5
    * *`Ex1ErodingAndDilating`* - Morphological erosion and dilation: `cvErode()` and `cvDilate()`.
