@@ -18,7 +18,8 @@ At the command line of MATLAB, after copying all the JAR files (`javacpp.jar`, `
 we can start calling directly any functions of OpenCV such as 
 {{{
 >> image = cvLoadImage('/path/to/some/image/file.jpg')
-image = IplImage[width=512,height=512,depth=8,nChannels=3]
+image =
+IplImage[width=512,height=512,depth=8,nChannels=3]
 }}}
 However, MATLAB does not support nested classes very well. To create a native array of ten `CvPoint`, for example, we would have to call:
 {{{
@@ -36,4 +37,20 @@ mat =
 }}}
 to create a 3x3 `CvMat` object.
 
-Otherwise, the syntax is nearly identical to Java or Scala.
+Aside from that, the syntax is nearly identical to Java or Scala. For example, to copy some MATLAB matrix
+{{{
+>> A = fliplr(diag([1,2,3]))
+A =
+     0     0     1
+     0     2     0
+     3     0     0
+}}}
+into our `mat` object, we can use `CvMat.put()` as demonstrated in the README.txt file for Java, i.e.:
+{{{
+>> mat.put(reshape(A',1,[]))
+>> mat
+mat =
+[ 0.0, 0.0, 1.0
+  0.0, 2.0, 0.0
+  3.0, 0.0, 0.0 ]
+}}}
