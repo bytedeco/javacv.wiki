@@ -17,7 +17,7 @@ Please follow the instructions below to setup OpenCV properly.
 
 Yes, OpenCV should come with an installer that does this for us, and old versions used to come with an installer, but not newer versions. Please create a new issue here:
   * [http://code.opencv.org/projects/opencv/issues OpenCV - Issues]
-  
+
 *NOTE:* If you are not following the above instructions (not extracting `OpenCV-2.3.1-win-superpack.exe` into `C:\`), but rather adding OpenCV DLLs to your system `PATH` environment variable, make sure that you also have the corresponding `tbb.dll` in your `PATH`. The `tbb.dll` files are part of the binary distribution of OpenCV inside the `opencv\build\common\tbb\` subdirectory.
 
 ==I cannot capture from my Webcam using `opencv_highgui` or `OpenCVFrameGrabber`==
