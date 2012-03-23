@@ -15,12 +15,10 @@ Please follow the instructions below to setup OpenCV properly.
     * [http://www.microsoft.com/download/en/details.aspx?id=14632 Microsoft Visual C++ 2010 Redistributable Package (x64)]
   # Extract [http://sourceforge.net/projects/opencvlibrary/files/opencv-win/2.3.1/OpenCV-2.3.1-win-superpack.exe/download OpenCV-2.3.1-win-superpack.exe] inside the root directory `C:\`
 
-Yes, OpenCV should come with an installer that does this for us, and old versions used to come with an installer, but not newer versions. Please file a ticket here:
-  * [https://code.ros.org/trac/opencv/ OpenCV Issue Tracker]
+Yes, OpenCV should come with an installer that does this for us, and old versions used to come with an installer, but not newer versions. Please create a new issue here:
+  * [http://code.opencv.org/projects/opencv/issues OpenCV - Issues]
   
-*NOTE:* if you are not following the above instructions (not extracting `OpenCV-2.3.1-win-superpack.exe` into `C:\`), 
-but rather adding OpenCV DLLs to your system `PATH` variable, make sure that you also have corresponding `tdd.dll` in your `PATH`. 
-`tdd.dll` is a part of OpenCV binaries. You can find it in `OpenCV-2.3.1-win\opencv\build\common\tbb`.  
+*NOTE:* If you are not following the above instructions (not extracting `OpenCV-2.3.1-win-superpack.exe` into `C:\`), but rather adding OpenCV DLLs to your system `PATH` environment variable, make sure that you also have the corresponding `tbb.dll` in your `PATH`. The `tbb.dll` files are part of the binary distribution of OpenCV inside the `opencv\build\common\tbb\` subdirectory.
 
 ==I cannot capture from my Webcam using `opencv_highgui` or `OpenCVFrameGrabber`==
 
