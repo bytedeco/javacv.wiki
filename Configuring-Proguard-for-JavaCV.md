@@ -58,6 +58,6 @@ compile group: 'org.bytedeco.javacpp-presets', name: 'ffmpeg', version: '2.6.1-0
 ```
 You can replace the ``2.4.11-0.11`` version for opencv and the ``2.6.1-0.11`` version for ffmpeg with the most recent versions of opencv and ffmpeg respectively. More can be found here: https://github.com/bytedeco/javacpp-presets
 
-The latest release of opencv and ffmpeg can be found here: http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.bytedeco.javacpp-presets%22
+The latest release of opencv and ffmpeg can be found [on the maven central repository](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.bytedeco.javacpp-presets%22)
 
-If you need more presents, you can copy the lines above and adjust the name and version number where needed.
+If you need more presets, you can copy the lines above and adjust the name and version number where needed.
