@@ -24,3 +24,4 @@ Please let me know of any missing, new, or incorrect link! Thank you
   * [OpenCV with Android/Java](http://cs.brown.edu/courses/csci1290/2011/results/final/sbnguyen/)
   * [Online Chapter and Code about Face Tracking (Killer Game Programming in Java)](http://fivedots.coe.psu.ac.th/~ad/jg/nui07/)
   * [Reality-based User Interface System](http://blog.ruisystem.net/download)
+  * [Mouse control by head movements as a plugin (XFacetrackerLK) for the AsTeRICS framework] (https://github.com/asterics/AsTeRICS)
