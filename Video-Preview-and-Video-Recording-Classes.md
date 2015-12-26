@@ -22,6 +22,8 @@ In addition to this class contains only three methods, one belongs to the interf
 It is an abstract class with many subclasses: DC1394 Frame Grabber, FFmpegFrameGrabber, FlyCapture2FrameGrabber, FlyCaptureFrameGrabber, IPCameraFrameGrabber, OpenCVFrameGrabber, OpenKinectFrameGrabber, PS3EyeFrameGrabber, VideoInputFrameGrabber. They are all part of the library javacv.
 Basically consists of a set of data, all relating to the video, most of the methods are the getters and setters. It contains abstract methods for its subclasses (start, stop, grab, triggers, grabFrame). It also contains a list with all the names of the subclasses that extend it. There is no documentation for this class, neither for its subclasses.
 
+This class subclasses, can be used to obtain a preview from one or more camera, to reproduce a video, and togheter with the class FrameRecorder to create a new video from the camera or from an existing file.
+
 By performing the method **grab()**, the FrameGrabber loads the next frame of video, and saves within its global variable data for that frame.
 
 The first methods are static getDefault(), get (String className), create (Class <? Extends FrameGrabber> c, p Class, Object o), linked to a variable List <String> list that contains the names of all subclasses of FrameGrabber ("VideoInput", "OpenCV", "FFmpeg", "IPCamera", ...). These methods are based on the Java's class Method, which allows you to use the methods of a class even if in the code is not written which class it is. Probably they are used to create a subclass of FrameGrabber programmatically. To the create method, there are various methods create() associated, that allow you to create a FrameGrabber indicating the name of the class and where to take the video (file name, camera number, etc ..) and methods createDefault(), in which the name of the class is achieved with getDeafult().  
@@ -71,6 +73,7 @@ FFmpegFrameGrabber is a class that extends the FrameGrabber of JavaCV, it can ca
 
 The methods createDefault() create a new object with `new FFmpegFrameGrabber()` and return it.  
 The method getDeviceDescriptions () method calls the tryLoad () using the Loader.load () of javaCPP, but it seems that will not be called automatically. The method tryLoad () instead is called automatically thanks to static {tryLoad ();}, call Loader.load for all classes before seen (avutil.class, avcodec.class, etc ... plus also javacpp.swresample.class ). Then records all formats and codecs with the methods `avcodec_register_all(); av_register_all (); avformat_network_init (); avdevice_register_all ();`.
+
 Constructors are used to set the source from which to obtain the frame, there are 2 of them, and they receive: **String filename** path location of the file; **File file** that calls the String constructor, passing the value file.getAbsolutePath (). Constructors do not do anything, they just store the variable. **It is not possible to record from a video camera**.
 ### FlyCaptureFrameGrabber
 [APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/FlyCaptureFrameGrabber.html)
