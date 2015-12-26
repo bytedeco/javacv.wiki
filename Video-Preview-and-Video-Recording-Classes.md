@@ -16,3 +16,86 @@ The class is basically a set of data associated with the frame:
 
 Implements the interface [Indexable](http://bytedeco.org/javacpp/apidocs/org/bytedeco/javacpp/indexer/Indexable.html?is-external=true) of JavaCPP, you need to access the data object through a Indexer and its subclasses, providing access multidimensional (stuff related to large amounts of data) easy and efficient array of primitive data (int, byte, float, ...) and NIO Buffer (Not Blocking Input / Outbut they are Java's Buffer).
 In addition to this class contains only three methods, one belongs to the interface Indexable, the others are clone() for the entire class or just for the buffer.
+# FrameGrabber
+[APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/FrameGrabber.html)
+
+It is an abstract class with many subclasses: DC1394 Frame Grabber, FFmpegFrameGrabber, FlyCapture2FrameGrabber, FlyCaptureFrameGrabber, IPCameraFrameGrabber, OpenCVFrameGrabber, OpenKinectFrameGrabber, PS3EyeFrameGrabber, VideoInputFrameGrabber. They are all part of the library javacv.
+Basically consists of a set of data, all relating to the video, most of the methods are the getters and setters. It contains abstract methods for its subclasses (start, stop, grab, triggers, grabFrame). It also contains a list with all the names of the subclasses that extend it. There is no documentation for this class, neither for its subclasses.
+
+By performing the method **grab()**, the FrameGrabber loads the next frame of video, and saves within its global variable data for that frame.
+
+The first methods are static getDefault(), get (String className), create (Class <? Extends FrameGrabber> c, p Class, Object o), linked to a variable List <String> list that contains the names of all subclasses of FrameGrabber ("VideoInput", "OpenCV", "FFmpeg", "IPCamera", ...). These methods are based on the Java's class Method, which allows you to use the methods of a class even if in the code is not written which class it is. Probably they are used to create a subclass of FrameGrabber programmatically. To the create method, there are various methods create() associated, that allow you to create a FrameGrabber indicating the name of the class and where to take the video (file name, camera number, etc ..) and methods createDefault(), in which the name of the class is achieved with getDeafult().  
+There is also an init () method, which calls the tryLoad for all subclasses. However it is never called in the class.
+
+The variables of the class are the following, for each there is a Getter and a Setter:
+* VideoStream protected int = -1, audiostream = -1;
+* protected String format = null;
+* imagewidth protected int = 0, = 0 imageHeight, audioChannels = 0;
+* protected ImageMode imageMode = ImageMode.COLOR; ImageMode is an enumerator of FrameGrabber, it may be worth COLOR, GRAY or RAW
+* protected long sensorPattern = -1L;
+* PixelFormat protected int = -1, videocodec, videoBitrate = 0;
+* protected double aspectRatio = 0, frameRate = 0;
+* sampleFormat protected int = 0, Audiocodec, audioBitrate = 0, SampleRate = 0;
+* triggerMode protected boolean = false;
+* protected int bpp = 0;
+* protected int timeout = 10000;
+* numBuffers protected int = 4;
+* protected double gamma = 0.0;
+* deinterlace protected boolean = false;
+* protected HashMap <String, String> options = new HashMap <String, String> ();
+* protected HashMap <String, String> videoOptions = new HashMap <String, String> ();
+* protected HashMap <String, String> audioOptions = new HashMap <String, String> ();
+* protected HashMap <String, String> metadata = new HashMap <String, String> ();
+* protected HashMap <String, String> videoMetadata = new HashMap <String, String> ();
+* protected HashMap <String, String> audioMetadata = new HashMap <String, String> ();
+* frameNumber protected int = 0; the number of the current frame, in that position is
+* protected long timestamp = 0; indicates the time stamp of the current frame, that is, how long after the start of the video that image was acquired in millionths of a second
+
+There are abstract methods: start (), stop (), trigger (), grab (), grab frame () and release (), plus a couple of very simple methods that restart () (run stop and then start) and flush () (performs a grab inside a for loop). All these methods can throw a FrameGrabber.Exception.
+
+After those there are an object ExecutorService and a Future<Void>, related to a series of methods "delayed", the main is **delayedGrab(final long DelayTime)**, that seems to capture a frame after a certain delay. Actually, it captures frames continuously, until it exceeds a delay equals to the parameter delayTime, then does nothing and the last frame captured remains stored in the variable Frame delayedFrame. To get the delayedFrame, ie the frame captured after waiting for a time equal to DelayTime, use the method getDelayedFrame(): This returns the result of the last delayedGrab made (null if it has never been done), using the method future.get (), which waits until the delayedGrab not been completed, so **it is a method that can block the program**.
+
+Finally, Frame Grabber also contains inner classes:
+* **Frame Grabber.Array**: it is capable of handling an array of FrameGrabber, it contains all the methods start, stop, etc ... of FrameGrabber, which call the methods of the same name for each of the FrameGrabber array. The method grab() instead do additional work, because estimated delays between frames of various FrameGrabber finally returns an array with all the captured frames and latency information. If the array consists of FrameGrabber of different types (eg. OpenCVFrameGr and FFMpefFrameGr) assumes that can not be synchronized between them, so there is no calculation on latency
+* FrameGrabber.Exception: the exception thrown when there is a problem in FrameGrabber, it does not have anything other than normal Exception of Jav
+* FrameGrabber.ImageMode: an enumerator used for variable imageMode, it may be COLOR, GRAY or RAW
+* FrameGrabber.PropertyEditor: a class that extends PropertyEditorSupport. The Java Bean are Java classes that are only a set of variables, and contain only methods Getter and Setter written in a format getNameVar setNameVar, they also implement Serializable. The PropertyEditor allows you to make JavaBeans simpler, allowing you to get the names of the variables as a list of String and use those to get and set the value.
+
+## Subclasses
+### DC1394FrameGrabber
+DC1394FrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video camera or a video file. It use the methods of the libraries javacpp.opencv_core, javacpp.opencv_imgproc and javacpp.dc1394. It is based on the library [libdc1394](http://damien.douxchamps.net/ieee1394/libdc1394/), used to communicate with [all the cameras that support the IEEE 1394 standard](http://damien.douxchamps.net/ieee1394/cameras/).
+### FFmpegFrameGrabber
+[APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/FFmpegFrameGrabber.html)
+
+FFmpegFrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video file. It use the methods of the libraries javacpp.avcodec, javacpp.avdevice, javacpp.avformat, javacpp.avutil and javacpp.swscale, it is based on the FFmpeg library.
+
+The methods createDefault() create a new object with `new FFmpegFrameGrabber()` and return it.  
+The method getDeviceDescriptions () method calls the tryLoad () using the Loader.load () of javaCPP, but it seems that will not be called automatically. The method tryLoad () instead is called automatically thanks to static {tryLoad ();}, call Loader.load for all classes before seen (avutil.class, avcodec.class, etc ... plus also javacpp.swresample.class ). Then records all formats and codecs with the methods `avcodec_register_all(); av_register_all (); avformat_network_init (); avdevice_register_all ();`.
+Constructors are used to set the source from which to obtain the frame, there are 2 of them, and they receive: **String filename** path location of the file; **File file** that calls the String constructor, passing the value file.getAbsolutePath (). Constructors do not do anything, they just store the variable. **It is not possible to record from a video camera**.
+### FlyCaptureFrameGrabber
+[APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/FlyCaptureFrameGrabber.html)
+
+FlyCaptureFrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video camera or a video file. It use the methods of the libraries javacpp.opencv_core, javacpp.opencv_imgproc and javacpp.PGRFlyCapture. It is based on the [SDK PGR FlyCapture](https://www.ptgrey.com/flycapture-sdk), used by all PointGrey's cameras.
+
+The methods createDefault() create a new object with `new FlyCaptureFrameGrabber()` and return it. However, **if you try to create a FlyCaptureFrameGrabber from a file, it will generate an exception**.  
+The method getDeviceDescriptions() method calls the tryLoad () using the Loader.load () of javaCPP, but it seems that will not be called automatically. He does other things using the method flycaptureBusCameraCount(count) and the class javacpp.PGRFlyCapture
+
+The constructors only accept the identifier of the camera, they call the methods flycaptureCreateContext(context) and flycaptureInitializePlus(context, DeviceNumber, numBuffers, (BytePointer) null).
+### OpenCVFrameGrabber
+[APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/OpenCVFrameGrabber.html)
+
+OpenCVFrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video camera or a video file. It use the methods of the libraries javacpp.opencv_core, javacpp.opencv_imgproc and javacpp.opencv_videoio, it is based on the OpenCV library.
+
+The methods createDefault() creates a new object with `new OpenCVFrameGrabber()` and return it.  
+The method getDeviceDescriptions () method calls the tryLoad () using the Loader.load () of javaCPP, but it seems that will not be called automatically.
+
+Constructors are used to set the source from which to obtain the frame, there are 3 of them, receiving different parameters: **int device**, it receives an integer that identifies a video camera to be recorded; **String filename**, which receives the location to find the file; **File file**, which invokes the constructor String passing file.getAbsolutePath(). Constructors don't do anything, they just store the variable.
+### VideoInputFrameGrabber
+[APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/VideoInputFrameGrabber.html)         [videoInout GitHub](https://github.com/ofTheo/videoInput/blob/master/videoInputSrcAndDemos/libs/videoInput/videoInput.cpp)
+
+VideoInputFrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video camera. It use the methods of the libraries javacpp.opencv_core, javacpp.opencv_imgproc and javacpp.videoInputLib.
+
+The methods createDefault() create a new object with `new VideoInputFrameGrabber()` and return it, but if you try to create a VideoInputFrameGrabber from a file will generate an exception.  
+The method getDeviceDescriptions () method calls the tryLoad () using the Loader.load() of javaCPP, but it seems that will not be called automatically.
+
+Constructors are used to set the source from which to obtain the frame, there is only one: **int device**, receives an integer that identifies a video camera to record from. Constructors do not do anything, they just store the variable.
