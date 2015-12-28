@@ -65,20 +65,27 @@ Finally, Frame Grabber also contains inner classes:
 
 ## Subclasses
 ### DC1394FrameGrabber
-DC1394FrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video camera or a video file. It use the methods of the libraries javacpp.opencv_core, javacpp.opencv_imgproc and javacpp.dc1394. It is based on the library [libdc1394](http://damien.douxchamps.net/ieee1394/libdc1394/), used to communicate with [all the cameras that support the IEEE 1394 standard](http://damien.douxchamps.net/ieee1394/cameras/).
+DC1394FrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video camera or a video file. It uses the methods of the libraries javacpp.opencv_core, javacpp.opencv_imgproc and javacpp.dc1394. It is based on the library [libdc1394](http://damien.douxchamps.net/ieee1394/libdc1394/), used to communicate with [all the cameras that support the IEEE 1394 standard](http://damien.douxchamps.net/ieee1394/cameras/).
 ### FFmpegFrameGrabber
 [APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/FFmpegFrameGrabber.html)
 
-FFmpegFrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video file. It use the methods of the libraries javacpp.avcodec, javacpp.avdevice, javacpp.avformat, javacpp.avutil and javacpp.swscale, it is based on the FFmpeg library.
+FFmpegFrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video file. It uses the methods of the libraries javacpp.avcodec, javacpp.avdevice, javacpp.avformat, javacpp.avutil and javacpp.swscale, it is based on the FFmpeg library.
 
 The methods createDefault() create a new object with `new FFmpegFrameGrabber()` and return it.  
 The method getDeviceDescriptions () method calls the tryLoad () using the Loader.load () of javaCPP, but it seems that will not be called automatically. The method tryLoad () instead is called automatically thanks to static {tryLoad ();}, call Loader.load for all classes before seen (avutil.class, avcodec.class, etc ... plus also javacpp.swresample.class ). Then records all formats and codecs with the methods `avcodec_register_all(); av_register_all (); avformat_network_init (); avdevice_register_all ();`.
 
 Constructors are used to set the source from which to obtain the frame, there are 2 of them, and they receive: **String filename** path location of the file; **File file** that calls the String constructor, passing the value file.getAbsolutePath (). Constructors do not do anything, they just store the variable. **It is not possible to record from a video camera**.
+
+The method **grabFrame(boolean doAudio, doVideo boolean, boolean processing, boolean keyframes)** is called by various types of grab. After each grab, the grabber class keeps some of the data of the last frame obtained, like the timestamp and the number that identifies the position of the frame in the video:
+* Public Frame grab() throws Exception {return grabFrame (true, true, true, false); } Returns frames without any processing. What happens in practice is that most of the frames are returned empty, they're not null, but with all the parameters setted to 0, then after a certain period are returned a number of correct frames (probably the keyframes, which are saved as images) This alternation of empty frames and keyframes is repeated throughout the video. Probablythose are the data as stored in the file, it does not reconstruct the intermediate frames, and display them in the order they are stored.
+* Frame **grabImage()** throws Exception {return grabFrame (false, true, true, false); } This is the method that returns in order all frames of the video
+* Frame grabSamples() throws Exception {return grabFrame (true, false, true, false); } Returns in order all frames of the video, but they are all empty (their parameters are 0)
+* Frame grabKeyFrame() throws Exception {return grabFrame (false, true, true, true); } Returns in order only the keyframes, skipping the others
+
 ### FlyCaptureFrameGrabber
 [APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/FlyCaptureFrameGrabber.html)
 
-FlyCaptureFrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video camera or a video file. It use the methods of the libraries javacpp.opencv_core, javacpp.opencv_imgproc and javacpp.PGRFlyCapture. It is based on the [SDK PGR FlyCapture](https://www.ptgrey.com/flycapture-sdk), used by all PointGrey's cameras.
+FlyCaptureFrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video camera or a video file. It uses the methods of the libraries javacpp.opencv_core, javacpp.opencv_imgproc and javacpp.PGRFlyCapture. It is based on the [SDK PGR FlyCapture](https://www.ptgrey.com/flycapture-sdk), used by all PointGrey's cameras.
 
 The methods createDefault() create a new object with `new FlyCaptureFrameGrabber()` and return it. However, **if you try to create a FlyCaptureFrameGrabber from a file, it will generate an exception**.  
 The method getDeviceDescriptions() method calls the tryLoad () using the Loader.load () of javaCPP, but it seems that will not be called automatically. He does other things using the method flycaptureBusCameraCount(count) and the class javacpp.PGRFlyCapture
@@ -87,7 +94,7 @@ The constructors only accept the identifier of the camera, they call the methods
 ### OpenCVFrameGrabber
 [APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/OpenCVFrameGrabber.html)
 
-OpenCVFrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video camera or a video file. It use the methods of the libraries javacpp.opencv_core, javacpp.opencv_imgproc and javacpp.opencv_videoio, it is based on the OpenCV library.
+OpenCVFrameGrabber is a class that extends the FrameGrabber of JavaCV, it can capture frames from a video camera or a video file. It uses the methods of the libraries javacpp.opencv_core, javacpp.opencv_imgproc and javacpp.opencv_videoio, it is based on the OpenCV library.
 
 The methods createDefault() creates a new object with `new OpenCVFrameGrabber()` and return it.  
 The method getDeviceDescriptions () method calls the tryLoad () using the Loader.load () of javaCPP, but it seems that will not be called automatically.
@@ -102,3 +109,70 @@ The methods createDefault() create a new object with `new VideoInputFrameGrabber
 The method getDeviceDescriptions () method calls the tryLoad () using the Loader.load() of javaCPP, but it seems that will not be called automatically.
 
 Constructors are used to set the source from which to obtain the frame, there is only one: **int device**, receives an integer that identifies a video camera to record from. Constructors do not do anything, they just store the variable.
+# FrameRecorder
+[APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/FrameRecorder.html)
+
+It is an abstract class with few subclasses: FFmpegFrameRecorder and OpenCVFrameRecorder. They are all part of the javacv library.
+It basically consists of a set of data, all relating to the video, most of the methods are the getters and setters. It contains abstract methods for its subclasses (start, stop, record, release). It also contains a list with all the names of the subclasses that extend it. There is no documentation for this class, neither for its subclasses.
+
+This class can be used to create a ne video file from a set of images. Togheter with a FrameGrabber it can be used to record a video from a camera, or to merge differents video files.
+
+The first methods are static getDefault(), get(String className), create(Class <? Extends FrameRecorder> c, p Class, Object o), linked to a variable List <String> list that contains the names of all subclasses of FrameRecorder ("FFmpeg" and "OpenCV"). These methods are based on the Method class of Java, which allows you to use the methods of a class even if in the code is not written which class it is. Probably they are used to create a subclass of FrameRecorder programmatically. To the create method are associated various methods create(), that allow you to create a FrameRecorder given the name of the class and where to take the video (file name, etc ..) and methods createDefault (), in which the name of the class is achieved with getDeafult ().
+
+There is also an init() method, which calls the tryLoad for all subclasses. However it is never called in the class.
+
+The variables of the class are the following, for each there is a Getter and a Setter:
+* protected String format, videoCodecName, audioCodecName; name and format of audio and video codecs
+* protected int imagewidth, imageHeight, audioChannels; width, height and number of audio channels in the video
+* protected int PixelFormat, videocodec, videoBitrate, gopSize = -1; pixel format, that is, what are the data (RGB or BGR or HSV) and how many bits is any data format, video codec, bit rate at which the video is saved, and Group Of Pictures, the order in which the intra frames and Inter are arranged, emit one intra frame every gopSize frames at most
+* protected double aspectRatio, frameRate, videoQuality = -1;
+* protected int sampleFormat, Audiocodec, audioBitrate, SampleRate;
+* protected double audioquality = -1;
+* protected boolean interleaved; Interleaving in Computer Science is a way to arrange data in a noncontiguous way to increase to performance, Lets look at it like this. You have one video stream and one (matching) audio streams and you want Those streams put together in one file. One way of doing it would be to paste the audio stream behind the video stream. However there is a problem with this: if the streams get big your read device constantly has to search back and forward in the file; you want video and audio played in synch know it has to read a part of the video and then a part of audio That matches also for CDs / DVDs constanlty seeking back and forward in the file is not really recommendable. The obvious solution to this problem would be to break up the stream in chunks (for a video stream in chunks is one video frame) and put chunks of video and audio That Should Be played blackberries or less together, close to each other in the file . This way it is much easier to read out the file. For example: a video stream of frames 6:` V0 V1 V2 V3 V4 V5` and a matching audio stream of 4 blocks: `A0 A1 A2 A3`:  
+ A non-interleaved file: `V0 V1 V2 V3 V4 V5 A0 A1 A2 A3`;  
+ Interleaved: `A0 V0 V1 V2 V3 A1 A2 A3 V4 V5`
+* protected HashMap <String, String> options = new HashMap <String, String> ();
+* protected HashMap <String, String> videoOptions = new HashMap <String, String> ();
+* protected HashMap <String, String> audioOptions = new HashMap <String, String> ();
+* protected HashMap <String, String> metadata = new HashMap <String, String> ();
+* protected HashMap <String, String> videoMetadata = new HashMap <String, String> ();
+* protected HashMap <String, String> audioMetadata = new HashMap <String, String> ();
+* frameNumber protected int = 0;
+* protected long timestamp = 0;
+
+There are abstract methods: start(), stop(), record() and release(). All these methods can throw a FrameRecorder.Exception.
+
+## Subclasses
+### FFmpegFrameRecorder
+[APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/FFmpegFrameRecorder.html)
+
+FFmpegFrameRecorder is a class that extends the FrameRecorder of JavaCV able to save a video file by adding frames. It uses the methods of the libraries javacpp.avcodec, javacpp.swresample, javacpp.avformat, javacpp.avutil and javacpp.swscale.
+
+The methods createDefault() create a new object with `new FFmpegFrameRecorder()` and return it.
+
+There are several methods that begin with records:
+* record (Frame frame, int PixelFormat), it's the method that is called from the normal record(). If the frame is null calls the recordImage () passing 0 for all values of the image. Otherwise if the Buffer frame.image exist, calls the recordImage () passing the image data, and if the buffer frame.samples exist, calls the recordSamples passing the audio data
+* boolean recordImage (int width, int height, int depth, int channels, int stride, int PixelFormat, Buffer ... image), is the method that saves the video image.
+* boolean recordSamples (Buffer ... samples), calls the recordSamples (0, 0, samples)
+* boolean recordSamples (SampleRate int, int audioChannels, Buffer ... samples), is the method that deals with saving the video sound. Finally it calls the method records (AVFrame)
+* boolean records (AVFrame frame), AVFrame FFMpeg is a structure that contains audio and video data in raw form.
+
+### OpenCVFrameRecorder
+[APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/OpenCVFrameRecorder.html)
+
+OpenCVFrameRecorder is a class that extends the FrameRecorder of JavaCV able to save a video in memory, adding to it a frame at a time. It uses the methods and libraries javacpp.opencv_core and javacpp.opencv_videoio.
+
+The methods createDefault() creates a new object with `new OpenCVFrameRecorder()` and return it.
+
+The method tryLoad () use the Loader.load() of javaCPP, but it seems that it's not called automatically. Is called in the static{} of FrameRecorder, then probably it is called automatically at the beginning of the program.
+
+Constructors must set the File where to save the video (String filePath or File files, thar uses the String constructor with file.getAbsolutePath()) and the width and height of the video. The frame rate is set to 30, the size of the pixels is set to 1, and the video codec is set as `opencv_videoio.FOURCC_*` using constants (the value depends on a Windows variable, a global constant that indicates whether we are on a Windows operating system, it's CV_FOURCC_PROMPT for windows and CV_FOURCC_DEFAULT otherwise (it should be only for linux)). [FourCC](https://en.wikipedia.org/wiki/FourCC) is a code used to indicate the AVI video codec. Constructors don't do anything, they just store the variable.
+
+It also contains the abstract methods of FrameRecorder:
+* start(): creates the writer object with the method cvCreateVideoWriter(filename, videocodec, frameRate, cvSize(imagewidth, imageHeight), PixelFormat), throws an exception if the object was not created. The method cvCreateVideoWriter creates the object VideoWriter of OpenCV, and it probably also calls the open() that initializes writing
+* stop(): calls the release()
+* record(Frame frame): transforms the frame in a IplImage, which is saved using the method cvWriteFrame(writer, image). At the end of the method, the frame is marked as keyframe (frame.keyFrame = true, always occurs unless an exception occurs)
+* release(): Releases the writer with cvReleaseVideoWriter(writer), then it become null
+It also contains the finalize() method of the Object class of java, which calls the Object.finalize() and then release().
+
+It doesn't contains getter and setter methods, those used belong to the superclass FrameRecorder.
