@@ -53,7 +53,7 @@ The variables of the class are the following, for each there is a Getter and a S
 * frameNumber protected int = 0; the number of the current frame, in that position is
 * protected long timestamp = 0; indicates the time stamp of the current frame, that is, how long after the start of the video that image was acquired in millionths of a second
 
-There are abstract methods: start (), stop (), trigger (), grab (), grab frame () and release (), plus a couple of very simple methods that restart () (run stop and then start) and flush () (performs a grab inside a for loop). All these methods can throw a FrameGrabber.Exception.
+There are abstract methods: `start()`, `stop()`, `trigger()`, `grab()`, `grabFrame()` and `release()`, plus a couple of very simple methods that `restart()` (run stop and then start) and `flush()` (performs a grab inside a for loop). All these methods can throw a `FrameGrabber.Exception`.
 
 After those there are an object ExecutorService and a Future<Void>, related to a series of methods "delayed", the main is **delayedGrab(final long DelayTime)**, that seems to capture a frame after a certain delay. Actually, it captures frames continuously, until it exceeds a delay equals to the parameter delayTime, then does nothing and the last frame captured remains stored in the variable Frame delayedFrame. To get the delayedFrame, ie the frame captured after waiting for a time equal to DelayTime, use the method getDelayedFrame(): This returns the result of the last delayedGrab made (null if it has never been done), using the method future.get (), which waits until the delayedGrab not been completed, so **it is a method that can block the program**.
 
@@ -140,7 +140,7 @@ The variables of the class are the following, for each there is a Getter and a S
 * frameNumber protected int = 0;
 * protected long timestamp = 0;
 
-There are abstract methods: start(), stop(), record() and release(). All these methods can throw a FrameRecorder.Exception.
+There are abstract methods: `start()`, `stop()`, `record()` and `release()`. All these methods can throw a `FrameRecorder.Exception`.
 
 ## Subclasses
 ### FFmpegFrameRecorder
@@ -176,3 +176,32 @@ It also contains the abstract methods of FrameRecorder:
 It also contains the finalize() method of the Object class of java, which calls the Object.finalize() and then release().
 
 It doesn't contains getter and setter methods, those used belong to the superclass FrameRecorder.
+
+# FrameConverter
+[Introdutcion](http://bytedeco.org/news/2015/04/04/javacv-frame-converters/)
+
+A FrameConverter allows to easily convert an image type used in a certain API, in another type of image used in another API. For example you can transform OpenCV's Mat in an Android's Bitmap.
+JavaCV uses the Frame class, which is an image without relying on Android, OpenCV or other, you can obtain it with a FrameGrabber and show it with a CanvasFrame, by using OpenCVFrameConverter you can convert the frame into a mat, modify it with OpenCV and then convert it back to a frame.
+
+The class contains only two methods both called convert(), which convert the frame in a certain type of image. Subclasses are `AndroidFrameConverter` (for Bitmap), `Java2DFrameConverter` (for BufferedImage, it contains many methods) and `OpenCVFrameConverter` (for Mat and IplImage).
+
+# CanvasFrame
+[APIDocs](http://bytedeco.org/javacv/apidocs/org/bytedeco/javacv/CanvasFrame.html)
+
+CanvasFrame is a class that extends Java's JFrame that allows you to have a video which show the Frame. It has a subclass GLCanvasFrame.
+
+**ATTENTION: Make sure OpenGL or XRender is enabled to get low latency, something like**  
+**export _JAVA_OPTIONS -Dsun.java2d.opengl = = True**  
+**export _JAVA_OPTIONS -Dsun.java2d.xrender = = True**
+
+It has various constructors, all receive the title for the [JFrame](https://docs.oracle.com/javase/7/docs/api/javax/swing/JFrame.html), you can also assign a value range (used to change the contrast of the image, the monitor by their nature change the contrast of the image, this value range is used to compensate this change, to be able to see the image with the correct contrast). It can receive an object GraphicsConfiguration (an object that contains all the information of a device such as a monitor or printer), a Java object DisplayMode (contains width, height, bit depth and frequency of redrawing an object GraphicsDevice) and number of screens to display.
+
+There is a private method that is called by the constructor, `init(final boolean fullScreen, DisplayMode displayMode final, final double range)`. This method in turn calls the method `initCanvas(boolean fullScreen, DisplayMode displayMode, double range)`.
+The `init()` method gets the information on the screen, and prepare to show at fullscreen and with correct range. Finally initCanvas calls the method, which creates an object Canvas and adds it to the JFrame, there are also the `update()` method (which calls the paint() method) and `paint()` method, which draws the image, if there is a variable `color` the CanvasFrame draws the color, then if there is a variable `image` it draws the image, finally if there is a variable `buffer` it draws the image.
+
+The basic method is **showImage()**, which receives the image to display on the screen:
+* public void showImage(Frame image) {showImage(image, false); }
+* public void showImage(Frame image, boolean flipChannels): transforms the image frame into a BufferedImage using Java2DConverter, taking into account the value of inverseGamma and flibChannels
+* public void **showImage(Image image)**: this is the method in which there is the logic. Set the size of the canvas so that they are equal to those of the `image`, then save the image in the global variable `image` (sets the value color to null) and calls the canvas.paint(null)
+
+It also contains a method `tile(final CanvasFrame [] frames)`, which should not be called by the event dispatch thread (EDT): it shouldn't crash, but it could slow down a lot.
