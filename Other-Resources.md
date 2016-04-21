@@ -25,3 +25,5 @@ Please let me know of any missing, new, or incorrect link! Thank you
   * [Online Chapter and Code about Face Tracking (Killer Game Programming in Java)](http://fivedots.coe.psu.ac.th/~ad/jg/nui07/)
   * [Reality-based User Interface System](http://blog.ruisystem.net/download)
   * [Mouse control by head movements as a plugin (XFacetrackerLK) for the AsTeRICS framework] (https://github.com/asterics/AsTeRICS)
+  * [GRIP (the Graphically Represented Image Processing engine)](https://github.com/WPIRoboticsProjects/GRIP)
+     Computer Vision in an intuitive UI!
