@@ -15,7 +15,7 @@ Please let me know of any missing, new, or incorrect link! Thank you
   * [Various tutorials concerning JavaCV](http://shelf3d.com/Search/javacv)
   * [Talking Screen for Android](https://play.google.com/store/apps/details?id=com.rajesh.capture&feature=search_result#?t=W251bGwsMSwxLDEsImNvbS5yYWplc2guY2FwdHVyZSJd)
   * [Doing face recognition with JavaCV](http://pcbje.com/2012/12/doing-face-recognition-with-javacv/) (also available [here](http://stackoverflow.com/questions/11699744/face-recognition-on-android#11700665))
-  * [Android使用OpenCV和FFMpeg的简单方法-开源项目javacv的使用](http://www.jouhu.com/blog/?p=2603)
+  * [Android使用OpenCV和FFMpeg的简单方法-开源项目javacv的使用](http://www.jouhu.com/blog/?p=2603) (进不去)
   * [myrobotlab: Open Source Java Framework for Robotics and Creative Machine Control](http://code.google.com/p/myrobotlab/) ([details for JavaCV](http://myrobotlab.org/service/OpenCV))
   * [PapARt: Augmented reality for real drawing creation](https://team.inria.fr/potioc/scientific-subjects/papart/)
   * [javacvPro, librairie Processing](http://www.mon-club-elec.fr/pmwiki_reference_lib_javacvPro/pmwiki.php)
