@@ -1,6 +1,6 @@
 By default, proguard optimzes code and reduces the amount of code to make your Android application faster and smaller. Unfortunately, proguard removes annotations be default, including the ``@Platform`` annotation used by javaCV. To make proguard preserve these annotation, follow the steps below:
 
-#Upgrade your proguard in the Android SDK
+# Upgrade your proguard in the Android SDK
 At the time of typing (9/5/2015, dd/mm/yyyy), the Android SDK ships with proguard 4.7. This version is known to have some issues regarding obfuscating. The latest release is **proguard 5.1 (or higher)**. So the first step is to upgrade proguard.
 
 1. Download the most recent version here: http://proguard.sourceforge.net/
