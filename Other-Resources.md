@@ -27,3 +27,4 @@ Please let me know of any missing, new, or incorrect link! Thank you
   * [Mouse control by head movements as a plugin (XFacetrackerLK) for the AsTeRICS framework] (https://github.com/asterics/AsTeRICS)
   * [GRIP (the Graphically Represented Image Processing engine)](https://github.com/WPIRoboticsProjects/GRIP)
      Computer Vision in an intuitive UI!
+  * [VideoWeber - video surveillance with access to a remote video-archive](https://github.com/d-a-gerashenko/com.videoweber)
