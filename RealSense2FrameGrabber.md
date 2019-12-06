@@ -1,4 +1,4 @@
-This wiki page explains on how to use the [RealSense2FrameGrabber](https://github.com/bytedeco/javacv/blob/master/src/main/java/org/bytedeco/javacv/RealSense2FrameGrabber.java) which adds basic support for the [Intel RealSense2](https://github.com/IntelRealSense/librealsense) device family. The wrapper itself is based on the C-API of the librealsense2 library. 
+This wiki page explains on how to use the [RealSense2FrameGrabber](https://github.com/bytedeco/javacv/blob/master/src/main/java/org/bytedeco/javacv/RealSense2FrameGrabber.java) which adds basic support for the [Intel RealSense2](https://github.com/IntelRealSense/librealsense) device family. The wrapper itself is based on the C-API of the librealsense2 library.
 
 ### Basic Usage
 This is the most basic example which creates a new `RealSense2FrameGrabber`, adds the streams and grabs a single frame. To select a specific camera, use the `deviceNumber` parameter of the constructor.
@@ -14,6 +14,9 @@ Frame frame = rs2.grab();
 rs2.stop();
 rs2.release();
 ```
+
+Here is an extended example on how to use depth stream and color stream together:
+[samples/RealSense2DepthMeasuring.java](https://github.com/bytedeco/javacv/blob/master/samples/RealSense2DepthMeasuring.java)
 
 ### Multiple Streams
 To use multiple streams on one device enable them before start and read the different streams with the corresponding method.
