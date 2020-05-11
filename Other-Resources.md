@@ -28,3 +28,4 @@ Please let me know of any missing, new, or incorrect link! Thank you
   * [GRIP (the Graphically Represented Image Processing engine)](https://github.com/WPIRoboticsProjects/GRIP)
      Computer Vision in an intuitive UI!
   * [VideoWeber - video surveillance with access to a remote video-archive](https://github.com/d-a-gerashenko/com.videoweber)
+  * [javacv-webcam](https://github.com/rladstaetter/javacv-webcam) a small project which compares different ways to access the webcam with JavaCV and JavaFX
